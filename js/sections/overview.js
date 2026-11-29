@@ -162,7 +162,7 @@ window.initCVOverviewSection = function () {
         ].map(function (item, idx) {
           return e(
             ScrollReveal,
-            { key: item.label, delay: (idx + 1) * 90 },
+            { key: item.label, delay: (idx + 1) * 45 },
             e(
               "div",
               {

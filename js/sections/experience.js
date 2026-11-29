@@ -37,7 +37,7 @@ window.initCVExperienceSection = function () {
       EXPERIENCE_DATA.map(function (exp, idx) {
         return e(
           ScrollReveal,
-          { key: exp.organization + idx, delay: (idx + 1) * 100 },
+          { key: exp.organization + idx, delay: (idx + 1) * 50 },
           e(
             "article",
             { className: "rounded-3xl border p-6 sm:p-8 shadow-sm " + cardCls },

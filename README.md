@@ -6,7 +6,7 @@ Portofolio dan Curriculum Vitae interaktif berbasis **React 17**, **Recoil JS**,
 ```text
 ├── index.html                  # Halaman utama (kerangka HTML & pemuat CSS/JS)
 ├── css/
-│   └── styles.css              # Animasi Scroll-Reveal, font, & aturan cetak (print)
+│   └── styles.css              # Animasi Scroll-Reveal halus, font, & aturan cetak (print)
 ├── js/
 │   ├── data.js                 # Pusat data profil, pengalaman, skills, proyek, foto, & file CV
 │   ├── state.js                # Recoil JS Atoms & Selectors (tab, tema, filter, modal)

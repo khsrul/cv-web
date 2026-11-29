@@ -36,14 +36,14 @@ window.initCVCommonComponents = function () {
             }
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+        { threshold: 0.06, rootMargin: "0px 0px -16px 0px" }
       );
 
       observer.observe(el);
 
       var safetyTimer = setTimeout(function () {
         setVisible(true);
-      }, 900 + delay);
+      }, 750 + delay);
 
       return function () {
         observer.disconnect();
@@ -176,9 +176,9 @@ window.initCVCommonComponents = function () {
             {
               className:
                 "pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-150 absolute left-13 ml-2 px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap shadow-lg " +
-                (isDark
-                  ? "bg-slate-800 text-slate-100 border border-slate-700"
-                  : "bg-slate-900 text-white")
+                  (isDark
+                    ? "bg-slate-800 text-slate-100 border border-slate-700"
+                    : "bg-slate-900 text-white")
             },
             isDark ? "Mode Terang" : "Mode Gelap"
           )
