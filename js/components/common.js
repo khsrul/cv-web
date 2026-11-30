@@ -361,7 +361,25 @@ window.initCVCommonComponents = function () {
               t
             );
           })
-        )
+        ),
+        (project.url || "").trim()
+          ? e(
+              "div",
+              { className: "pt-2 flex justify-end" },
+              e(
+                "a",
+                {
+                  href: project.url.trim(),
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  className:
+                    "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors"
+                },
+                "Kunjungi Situs",
+                e(IconSvg, { name: "externalLink", className: "w-3.5 h-3.5" })
+              )
+            )
+          : null
       )
     );
   }

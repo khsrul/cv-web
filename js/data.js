@@ -120,12 +120,14 @@ window.CV_DATA = {
     }
   ],
 
+  // Isi `url` pada masing-masing proyek jika ingin menampilkan tombol "Kunjungi Situs" (kosongkan "" jika tidak ada tautan publik)
   PROJECTS_DATA: [
     {
       id: "simrs-satusehat",
       title: "SIMRS Khanza — SATUSEHAT FHIR R4 Bridge",
       category: "Hospital IT",
       year: "2025 — 2026",
+      url: "",
       summary: "Modul integrasi pengiriman data kunjungan, diagnosis ICD-10, tanda vital, dan e-Resep ke platform SATUSEHAT secara terstruktur.",
       tech: ["Java JDK 15", "Swing", "MariaDB", "REST JSON", "FHIR R4"],
       impact: "Mempercepat sinkronisasi data rekam medis elektronik poliklinik dan farmasi dengan log monitoring status pengiriman."
@@ -135,6 +137,7 @@ window.CV_DATA = {
       title: "Integrasi PACS Orthanc & JasperReports Radiologi",
       category: "Hospital IT",
       year: "2025",
+      url: "",
       summary: "Penghubung otomatis hasil pencitraan DICOM dari modalitas radiologi ke lembar hasil pemeriksaan pasien di SIMRS.",
       tech: ["Orthanc DICOM", "Java", "JasperReports", "MySQL"],
       impact: "Memangkas waktu distribusi hasil bacaan radiologi ke unit rawat jalan dan IGD tanpa proses manual berulang."
@@ -144,6 +147,7 @@ window.CV_DATA = {
       title: "Sistem Evaluasi Terpadu IHT SIMRS Khanza",
       category: "Web & Automation",
       year: "2026",
+      url: "",
       summary: "Alur otomatis Pre-Test dan Post-Test berbasis Google Forms & Apps Script untuk 100+ peserta pelatihan internal rumah sakit.",
       tech: ["Google Apps Script", "JavaScript", "Google Sheets"],
       impact: "Rekapitulasi nilai kelulusan peserta tersusun otomatis secara real-time untuk pelaporan diklat."
@@ -153,6 +157,7 @@ window.CV_DATA = {
       title: "Setingkat Creative & IT Portfolio Platform",
       category: "Web & Design",
       year: "2026",
+      url: "https://setingkat.github.io",
       summary: "Aplikasi web portofolio interaktif untuk menampilkan karya WPAP, poster acara, dan pemesanan layanan teknis langsung via WhatsApp.",
       tech: ["React JS", "Tailwind CSS", "Responsive UI"],
       impact: "Memudahkan calon klien meninjau katalog karya seni vektor dan memesan jasa secara langsung."
