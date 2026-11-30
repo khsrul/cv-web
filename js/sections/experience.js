@@ -1,100 +1,116 @@
-// ============================================================================
-// HALAMAN TAB: EXPERIENCE
-// ============================================================================
-
-window.initCVExperienceSection = function () {
+(function () {
   var React = window.React;
-  var Recoil = window.Recoil;
+  var CVData = window.CVData;
+  var SectionHeading = window.CVCommon.SectionHeading;
   var e = React.createElement;
-  var EXPERIENCE_DATA = window.CV_DATA.EXPERIENCE_DATA;
-  var STATE = window.CV_STATE;
-  var ScrollReveal = window.CV_COMMON.ScrollReveal;
 
   function ExperienceSection() {
-    var isDark = Recoil.useRecoilValue(STATE.themeState) === "dark";
-    var cardCls = isDark
-      ? "bg-slate-900/90 border-slate-800 text-slate-100"
-      : "bg-white border-slate-200/90 text-slate-900";
-    var subTextCls = isDark ? "text-slate-400" : "text-slate-600";
-
     return e(
-      "div",
-      { className: "space-y-6" },
+      "section",
+      {
+        id: "experience",
+        className:
+          "scroll-mt-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10 shadow-sm"
+      },
+      e(SectionHeading, {
+        eyebrow: "Karir & Pendidikan",
+        title: "Pengalaman Kerja"
+      }),
       e(
-        ScrollReveal,
-        { delay: 0 },
-        e(
-          "div",
-          { className: "rounded-3xl border p-6 sm:p-8 shadow-sm " + cardCls },
-          e("h2", { className: "text-2xl font-extrabold tracking-tight" }, "Pengalaman Kerja & Peran"),
-          e(
-            "p",
-            { className: "mt-1 text-sm " + subTextCls },
-            "Rekam jejak pengelolaan sistem informasi rumah sakit dan layanan teknologi mandiri."
-          )
-        )
-      ),
-      EXPERIENCE_DATA.map(function (exp, idx) {
-        return e(
-          ScrollReveal,
-          { key: exp.organization + idx, delay: (idx + 1) * 60 },
-          e(
+        "div",
+        { className: "space-y-8" },
+        CVData.experiences.map(function (exp) {
+          return e(
             "article",
-            { className: "rounded-3xl border p-6 sm:p-8 shadow-sm " + cardCls },
+            {
+              key: exp.id,
+              className:
+                "relative pl-6 border-l-2 border-blue-600/30 dark:border-blue-500/30 space-y-3"
+            },
+            e("span", {
+              className:
+                "absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-white dark:ring-slate-900"
+            }),
             e(
               "div",
-              { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b " + (isDark ? "border-slate-800" : "border-slate-100") },
+              { className: "flex flex-wrap items-center justify-between gap-2" },
               e(
                 "div",
                 null,
-                e("h3", { className: "text-xl font-bold" }, exp.title),
+                e(
+                  "h3",
+                  { className: "text-lg font-bold text-slate-900 dark:text-white" },
+                  exp.role
+                ),
                 e(
                   "p",
-                  { className: "text-sm font-semibold text-blue-600 dark:text-blue-400 mt-0.5" },
+                  { className: "text-sm font-semibold text-blue-600 dark:text-blue-400" },
                   exp.organization + " • " + exp.location
                 )
               ),
               e(
-                "div",
-                { className: "flex items-center gap-2" },
-                e(
-                  "span",
-                  {
-                    className:
-                      "px-3 py-1 rounded-full text-xs font-semibold " +
-                      (isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-700")
-                  },
-                  exp.period
-                ),
-                e(
-                  "span",
-                  {
-                    className:
-                      "px-3 py-1 rounded-full text-xs font-semibold " +
-                      (isDark ? "bg-blue-500/10 text-blue-400" : "bg-blue-50 text-blue-700")
-                  },
-                  exp.type
-                )
+                "span",
+                {
+                  className:
+                    "px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                },
+                exp.period
               )
             ),
             e(
+              "p",
+              { className: "text-sm text-slate-600 dark:text-slate-300 leading-relaxed" },
+              exp.description
+            ),
+            e(
               "ul",
-              { className: "mt-4 space-y-2.5 text-sm leading-relaxed " + subTextCls },
-              exp.highlights.map(function (point, pIdx) {
+              { className: "space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5" },
+              exp.achievements.map(function (ach, idx) {
+                return e("li", { key: idx, className: "leading-relaxed" }, ach);
+              })
+            ),
+            e(
+              "div",
+              { className: "flex flex-wrap gap-2 pt-1" },
+              exp.tags.map(function (tag) {
                 return e(
-                  "li",
-                  { key: pIdx, className: "flex items-start gap-2.5" },
-                  e("span", { className: "w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 shrink-0" }),
-                  e("span", null, point)
+                  "span",
+                  {
+                    key: tag,
+                    className:
+                      "px-2.5 py-1 text-xs font-mono rounded-lg bg-blue-50/70 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300"
+                  },
+                  tag
                 );
               })
             )
-          )
-        );
-      })
+          );
+        })
+      ),
+      e(
+        "div",
+        { className: "mt-10 pt-8 border-t border-slate-100 dark:border-slate-800" },
+        e(
+          "h3",
+          { className: "text-sm font-bold uppercase tracking-wider text-slate-400 mb-4" },
+          "Latar Belakang Pendidikan"
+        ),
+        CVData.education.map(function (edu, idx) {
+          return e(
+            "div",
+            {
+              key: idx,
+              className:
+                "p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800"
+            },
+            e("p", { className: "text-base font-bold text-slate-900 dark:text-white" }, edu.degree),
+            e("p", { className: "text-sm font-medium text-blue-600 dark:text-blue-400 mt-0.5" }, edu.institution),
+            e("p", { className: "text-xs text-slate-500 dark:text-slate-400 mt-1" }, edu.note)
+          );
+        })
+      )
     );
   }
 
-  window.CV_SECTIONS = window.CV_SECTIONS || {};
-  window.CV_SECTIONS.ExperienceSection = ExperienceSection;
-};
+  window.CVExperienceSection = ExperienceSection;
+})();

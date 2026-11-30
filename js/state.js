@@ -1,70 +1,47 @@
-// ============================================================================
-// RECOIL JS STATE MANAGEMENT (ATOMS & SELECTORS)
-// ============================================================================
-
-window.initCVState = function () {
+(function () {
   var Recoil = window.Recoil;
-  var DATA = window.CV_DATA;
+  var CVData = window.CVData;
 
-  function getInitialTheme() {
-    try {
-      var saved = window.localStorage.getItem("khasrul_cv_theme");
-      return saved === "dark" ? "dark" : "light";
-    } catch (err) {
-      return "light";
+  var savedTheme = "light";
+  try {
+    var stored = localStorage.getItem("cv_theme");
+    if (stored === "dark" || stored === "light") {
+      savedTheme = stored;
     }
-  }
+  } catch (e) {}
 
-  var activeTabState = Recoil.atom({
-    key: "activeTabState",
-    default: window.CV_UTILS.resolveTabFromUrl()
-  });
-
-  var themeState = Recoil.atom({
-    key: "themeState",
-    default: getInitialTheme()
-  });
-
-  var skillCategoryFilterState = Recoil.atom({
-    key: "skillCategoryFilterState",
-    default: "All"
-  });
-
-  var projectFilterState = Recoil.atom({
-    key: "projectFilterState",
-    default: "All"
-  });
-
-  var selectedProjectModalState = Recoil.atom({
-    key: "selectedProjectModalState",
-    default: null
-  });
-
-  var filteredSkillsSelector = Recoil.selector({
-    key: "filteredSkillsSelector",
-    get: function (opts) {
-      var category = opts.get(skillCategoryFilterState);
-      if (category === "All") return DATA.SKILLS_DATA;
-      return DATA.SKILLS_DATA.filter(function (s) { return s.category === category; });
-    }
-  });
-
-  var filteredProjectsSelector = Recoil.selector({
-    key: "filteredProjectsSelector",
-    get: function (opts) {
-      var filter = opts.get(projectFilterState);
-      if (filter === "All") return DATA.PROJECTS_DATA;
-      return DATA.PROJECTS_DATA.filter(function (p) { return p.category === filter; });
-    }
-  });
-
-  window.CV_STATE = {
-    activeTabState: activeTabState,
-    themeState: themeState,
-    skillCategoryFilterState: skillCategoryFilterState,
-    projectFilterState: projectFilterState,
-    selectedProjectModalState: selectedProjectModalState,
-    filteredSkillsSelector: filteredSkillsSelector,
-    filteredProjectsSelector: filteredProjectsSelector
+  window.CVState = {
+    themeState: Recoil.atom({
+      key: "themeState",
+      default: savedTheme
+    }),
+    activeSectionState: Recoil.atom({
+      key: "activeSectionState",
+      default: "overview"
+    }),
+    projectFilterState: Recoil.atom({
+      key: "projectFilterState",
+      default: "Semua"
+    }),
+    selectedProjectState: Recoil.atom({
+      key: "selectedProjectState",
+      default: null
+    }),
+    toastMessageState: Recoil.atom({
+      key: "toastMessageState",
+      default: ""
+    }),
+    filteredProjectsSelector: Recoil.selector({
+      key: "filteredProjectsSelector",
+      get: function (opts) {
+        var filter = opts.get(window.CVState.projectFilterState);
+        if (!filter || filter === "Semua") {
+          return CVData.projects;
+        }
+        return CVData.projects.filter(function (p) {
+          return p.category === filter;
+        });
+      }
+    })
   };
-};
+})();

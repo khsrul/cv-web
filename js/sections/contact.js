@@ -1,257 +1,111 @@
-// ============================================================================
-// HALAMAN TAB: CONTACT (EMAIL, WHATSAPP, & FORM PESAN CEPAT)
-// ============================================================================
-
-window.initCVContactSection = function () {
+(function () {
   var React = window.React;
   var Recoil = window.Recoil;
+  var CVData = window.CVData;
+  var CVState = window.CVState;
+  var CVUtils = window.CVUtils;
+  var SectionHeading = window.CVCommon.SectionHeading;
+  var Icon = window.CVCommon.Icon;
   var e = React.createElement;
-  var PROFILE = window.CV_DATA.PROFILE_DATA;
-  var STATE = window.CV_STATE;
-  var ScrollReveal = window.CV_COMMON.ScrollReveal;
-  var copyToClipboardSafe = window.CV_UTILS.copyToClipboardSafe;
-  var IconSvg = window.CV_UTILS.IconSvg;
 
   function ContactSection() {
-    var isDark = Recoil.useRecoilValue(STATE.themeState) === "dark";
-    var copiedEmailHook = React.useState(false);
-    var copiedEmail = copiedEmailHook[0];
-    var setCopiedEmail = copiedEmailHook[1];
-
-    var copiedWaHook = React.useState(false);
-    var copiedWa = copiedWaHook[0];
-    var setCopiedWa = copiedWaHook[1];
-
-    var senderNameHook = React.useState("");
-    var senderName = senderNameHook[0];
-    var setSenderName = senderNameHook[1];
-
-    var messageHook = React.useState("");
-    var messageText = messageHook[0];
-    var setMessageText = messageHook[1];
-
-    var cardCls = isDark
-      ? "bg-slate-900/90 border-slate-800 text-slate-100"
-      : "bg-white border-slate-200/90 text-slate-900";
-    var subTextCls = isDark ? "text-slate-400" : "text-slate-600";
-    var inputCls = isDark
-      ? "bg-slate-800/80 border-slate-700 text-slate-100 placeholder-slate-500 focus:border-blue-500"
-      : "bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-blue-600";
+    var p = CVData.profile;
+    var toastPair = Recoil.useRecoilState(CVState.toastMessageState);
+    var setToast = toastPair[1];
 
     function handleCopyEmail() {
-      copyToClipboardSafe(PROFILE.email, function () {
-        setCopiedEmail(true);
-        setTimeout(function () { setCopiedEmail(false); }, 2000);
+      CVUtils.copyText(p.email).then(function () {
+        setToast("Alamat email disalin: " + p.email);
       });
-    }
-
-    function handleCopyWa() {
-      copyToClipboardSafe(PROFILE.whatsappDisplay, function () {
-        setCopiedWa(true);
-        setTimeout(function () { setCopiedWa(false); }, 2000);
-      });
-    }
-
-    function handleSendWhatsApp(ev) {
-      ev.preventDefault();
-      var text =
-        "Halo Khasrul, saya " +
-        (senderName.trim() || "Pengunjung CV Web") +
-        ". " +
-        (messageText.trim() || "Saya ingin berdiskusi terkait kolaborasi IT / desain.");
-      var url = "https://wa.me/" + PROFILE.whatsappNumber + "?text=" + encodeURIComponent(text);
-      try {
-        window.open(url, "_blank", "noopener,noreferrer");
-      } catch (err) {}
     }
 
     return e(
-      "div",
-      { className: "space-y-6" },
+      "section",
+      {
+        id: "contact",
+        className:
+          "scroll-mt-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10 shadow-sm"
+      },
+      e(SectionHeading, {
+        eyebrow: "Kontak & Tautan",
+        title: "Mari Terhubung"
+      }),
       e(
-        ScrollReveal,
-        { delay: 0 },
-        e(
-          "div",
-          { className: "rounded-3xl border p-6 sm:p-8 shadow-sm " + cardCls },
-          e("h2", { className: "text-2xl font-extrabold tracking-tight" }, "Kontak & Kolaborasi"),
-          e(
-            "p",
-            { className: "mt-1 text-sm " + subTextCls },
-            "Hubungi langsung melalui email resmi atau WhatsApp untuk diskusi pengembangan sistem maupun proyek kreatif."
-          )
-        )
+        "p",
+        { className: "text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mb-6" },
+        "Tertarik berdiskusi seputar pengembangan SIMRS Khanza, integrasi SATUSEHAT, pembuatan aplikasi web/desktop, atau layanan IT & desain Setingkat? Silakan hubungi melalui saluran berikut."
       ),
       e(
         "div",
-        { className: "grid grid-cols-1 md:grid-cols-2 gap-6" },
+        { className: "grid grid-cols-1 sm:grid-cols-3 gap-4" },
         e(
-          ScrollReveal,
-          { delay: 50 },
+          "div",
+          {
+            className:
+              "p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3"
+          },
           e(
             "div",
-            { className: "h-full rounded-3xl border p-6 sm:p-8 shadow-sm space-y-5 " + cardCls },
-            e("h3", { className: "text-lg font-bold" }, "Saluran Resmi"),
+            { className: "min-w-0" },
+            e("p", { className: "text-xs text-slate-500 dark:text-slate-400" }, "Email"),
             e(
-              "div",
+              "a",
               {
-                className:
-                  "p-4 rounded-2xl border flex items-center justify-between gap-3 " +
-                  (isDark ? "bg-slate-800/60 border-slate-700" : "bg-slate-50 border-slate-200/80")
+                href: "mailto:" + p.email,
+                className: "text-sm font-bold text-slate-900 dark:text-white truncate block hover:text-blue-600"
               },
-              e(
-                "div",
-                { className: "flex items-center gap-3 min-w-0" },
-                e(
-                  "div",
-                  { className: "w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center shrink-0" },
-                  e(IconSvg, { name: "mail", className: "w-5 h-5" })
-                ),
-                e(
-                  "div",
-                  { className: "min-w-0" },
-                  e("p", { className: "text-xs font-medium " + subTextCls }, "Email Resmi"),
-                  e(
-                    "a",
-                    {
-                      href: "mailto:" + PROFILE.email,
-                      className: "text-sm font-bold hover:text-blue-600 truncate block"
-                    },
-                    PROFILE.email
-                  )
-                )
-              ),
-              e(
-                "button",
-                {
-                  type: "button",
-                  onClick: handleCopyEmail,
-                  className:
-                    "px-3 py-1.5 rounded-xl text-xs font-semibold border shrink-0 inline-flex items-center gap-1.5 transition-colors " +
-                    (isDark
-                      ? "border-slate-600 hover:bg-slate-700 text-slate-200"
-                      : "border-slate-200 bg-white hover:bg-slate-100 text-slate-700")
-                },
-                e(IconSvg, { name: copiedEmail ? "check" : "copy", className: "w-3.5 h-3.5 text-blue-600" }),
-                copiedEmail ? "Tersalin" : "Salin"
-              )
-            ),
-            e(
-              "div",
-              {
-                className:
-                  "p-4 rounded-2xl border flex items-center justify-between gap-3 " +
-                  (isDark ? "bg-slate-800/60 border-slate-700" : "bg-slate-50 border-slate-200/80")
-              },
-              e(
-                "div",
-                { className: "flex items-center gap-3 min-w-0" },
-                e(
-                  "div",
-                  { className: "w-10 h-10 rounded-xl bg-emerald-600/10 text-emerald-600 flex items-center justify-center shrink-0" },
-                  e(IconSvg, { name: "phone", className: "w-5 h-5" })
-                ),
-                e(
-                  "div",
-                  { className: "min-w-0" },
-                  e("p", { className: "text-xs font-medium " + subTextCls }, "WhatsApp"),
-                  e(
-                    "a",
-                    {
-                      href: "https://wa.me/" + PROFILE.whatsappNumber,
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                      className: "text-sm font-bold hover:text-emerald-600 truncate block"
-                    },
-                    PROFILE.whatsappDisplay
-                  )
-                )
-              ),
-              e(
-                "button",
-                {
-                  type: "button",
-                  onClick: handleCopyWa,
-                  className:
-                    "px-3 py-1.5 rounded-xl text-xs font-semibold border shrink-0 inline-flex items-center gap-1.5 transition-colors " +
-                    (isDark
-                      ? "border-slate-600 hover:bg-slate-700 text-slate-200"
-                      : "border-slate-200 bg-white hover:bg-slate-100 text-slate-700")
-                },
-                e(IconSvg, { name: copiedWa ? "check" : "copy", className: "w-3.5 h-3.5 text-emerald-600" }),
-                copiedWa ? "Tersalin" : "Salin"
-              )
-            ),
-            e(
-              "div",
-              {
-                className:
-                  "p-4 rounded-2xl border flex items-center gap-3 " +
-                  (isDark ? "bg-slate-800/60 border-slate-700" : "bg-slate-50 border-slate-200/80")
-              },
-              e(
-                "div",
-                { className: "w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center shrink-0" },
-                e(IconSvg, { name: "pin", className: "w-5 h-5" })
-              ),
-              e(
-                "div",
-                null,
-                e("p", { className: "text-xs font-medium " + subTextCls }, "Domisili"),
-                e("p", { className: "text-sm font-bold" }, PROFILE.location)
-              )
+              p.email
             )
+          ),
+          e(
+            "button",
+            {
+              type: "button",
+              onClick: handleCopyEmail,
+              "aria-label": "Salin Email",
+              className:
+                "no-print p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition shrink-0"
+            },
+            e(Icon, { name: "copy", className: "w-4 h-4" })
           )
         ),
         e(
-          ScrollReveal,
-          { delay: 95 },
+          "a",
+          {
+            href: p.github,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className:
+              "p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 hover:border-blue-500/50 transition flex items-center justify-between gap-3"
+          },
           e(
-            "form",
-            {
-              onSubmit: handleSendWhatsApp,
-              className: "h-full rounded-3xl border p-6 sm:p-8 shadow-sm space-y-4 " + cardCls
-            },
-            e("h3", { className: "text-lg font-bold" }, "Kirim Pesan Cepat via WhatsApp"),
-            e(
-              "div",
-              null,
-              e("label", { className: "block text-xs font-semibold mb-1.5 " + subTextCls }, "Nama Anda"),
-              e("input", {
-                type: "text",
-                value: senderName,
-                onChange: function (ev) { setSenderName(ev.target.value); },
-                placeholder: "Masukkan nama atau instansi",
-                className: "w-full px-4 py-2.5 rounded-xl border text-sm outline-none transition-colors " + inputCls
-              })
-            ),
-            e(
-              "div",
-              null,
-              e("label", { className: "block text-xs font-semibold mb-1.5 " + subTextCls }, "Kebutuhan / Pesan"),
-              e("textarea", {
-                rows: 4,
-                value: messageText,
-                onChange: function (ev) { setMessageText(ev.target.value); },
-                placeholder: "Tuliskan kebutuhan integrasi SIMRS, pengembangan web, atau desain...",
-                className: "w-full px-4 py-2.5 rounded-xl border text-sm outline-none transition-colors " + inputCls
-              })
-            ),
-            e(
-              "button",
-              {
-                type: "submit",
-                className:
-                  "w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition-colors shadow-sm"
-              },
-              "Kirim ke WhatsApp (" + PROFILE.whatsappDisplay + ")"
-            )
-          )
+            "div",
+            null,
+            e("p", { className: "text-xs text-slate-500 dark:text-slate-400" }, "GitHub"),
+            e("p", { className: "text-sm font-bold text-slate-900 dark:text-white" }, p.githubHandle)
+          ),
+          e(Icon, { name: "external", className: "w-4 h-4 text-slate-400" })
+        ),
+        e(
+          "a",
+          {
+            href: p.website,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className:
+              "p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 hover:border-blue-500/50 transition flex items-center justify-between gap-3"
+          },
+          e(
+            "div",
+            null,
+            e("p", { className: "text-xs text-slate-500 dark:text-slate-400" }, "Website"),
+            e("p", { className: "text-sm font-bold text-slate-900 dark:text-white" }, "acul.my.id")
+          ),
+          e(Icon, { name: "external", className: "w-4 h-4 text-slate-400" })
         )
       )
     );
   }
 
-  window.CV_SECTIONS = window.CV_SECTIONS || {};
-  window.CV_SECTIONS.ContactSection = ContactSection;
-};
+  window.CVContactSection = ContactSection;
+})();

@@ -1,159 +1,149 @@
-// ============================================================================
-// PUSAT DATA PROFIL, PENGALAMAN, SKILLS, PROYEK, FOTO, & FILE CV
-// Cukup edit file ini jika ingin memperbarui isi CV tanpa menyentuh file lain.
-// ============================================================================
-
-window.CV_DATA = {
-  PROFILE_DATA: {
-    shortName: "Khasrul",
-    heroName: "Khasrul, A.Md.Kom",
-    role: "Hospital IT & Full-Stack System Integrator",
-    location: "Sambas, Kalimantan Barat",
-    email: "me@acul.my.id",
-    whatsappDisplay: "08989970449",
-    whatsappNumber: "628989970449",
-    availability: "Terbuka untuk Kolaborasi Sistem & Desain",
-
-    // Taruh foto profil di folder assets/, lalu isi path-nya di bawah (contoh: "./assets/foto-profil.jpg")
-    photoUrl: "",
-
-    // Taruh file CV (PDF atau gambar .jpg/.png) di folder assets/, lalu isi path-nya di bawah
-    // Contoh: "./assets/CV-Khasrul.pdf" atau "./assets/CV-Khasrul.png"
-    // Jika masih kosong (""), tombol di sidebar otomatis menjalankan fungsi cetak browser (window.print)
-    cvFileUrl: "",
-
-    summary:
-      "Praktisi Teknologi Informasi Rumah Sakit dan Pengembang Sistem yang berfokus pada kustomisasi SIMRS Khanza (Java Swing & MySQL/MariaDB), integrasi API SATUSEHAT FHIR R4, serta jembatan PACS/DICOM Orthanc. Selain rekayasa perangkat lunak kesehatan, aktif mengelola studio kreatif Setingkat untuk layanan instalasi infrastruktur IT dan desain grafis vektor (WPAP & Poster)."
+window.CVData = {
+  profile: {
+    name: "Khasrul, A.Md.Kom",
+    alias: "Acul",
+    role: "IT Healthcare Systems & Full-Stack Developer",
+    tagline: "Mengembangkan ekosistem SIMRS Khanza, integrasi SATUSEHAT FHIR R4, serta solusi aplikasi web, desktop, dan infrastruktur IT yang andal.",
+    location: "Sambas, Kalimantan Barat, Indonesia",
+    availability: "Terbuka untuk Kolaborasi & Proyek IT",
+    email: "halo@acul.my.id",
+    website: "https://acul.my.id",
+    github: "https://github.com/khsrul",
+    githubHandle: "@khsrul",
+    brandName: "Setingkat IT & Creative",
+    summary: "Lulusan Ahli Madya Komputer (A.Md.Kom) dengan fokus utama pada pengembangan dan kustomisasi Sistem Informasi Manajemen Rumah Sakit (SIMRS Khanza) di RSUD Sambas. Berpengalaman membangun modul Java Swing, optimasi kueri MySQL/MariaDB skala besar, perancangan laporan klinis & billing berbasis JasperReports, serta integrasi API nasional Kemenkes SATUSEHAT (FHIR R4). Di luar lingkungan rumah sakit, aktif membangun aplikasi web modern dan mengelola layanan Setingkat untuk perakitan/troubleshooting PC serta desain grafis."
   },
-
-  NAV_TABS: [
-    { id: "overview", label: "Overview", path: "/" },
-    { id: "experience", label: "Experience", path: "/experience" },
-    { id: "skills", label: "Skills", path: "/skills" },
-    { id: "projects", label: "Projects", path: "/projects" },
-    { id: "contact", label: "Contact", path: "/contact" }
+  highlights: [
+    { label: "Fokus Utama", value: "SIMRS Khanza & SATUSEHAT" },
+    { label: "Gelar Akademik", value: "A.Md.Kom" },
+    { label: "Domisili", value: "Sambas, Kalbar" },
+    { label: "Unit Usaha", value: "Setingkat IT & Design" }
   ],
-
-  EXPERIENCE_DATA: [
+  navigation: [
+    { id: "overview", label: "Overview", icon: "grid" },
+    { id: "experience", label: "Experience", icon: "briefcase" },
+    { id: "skills", label: "Skills", icon: "code" },
+    { id: "projects", label: "Projects", icon: "folder" },
+    { id: "contact", label: "Contact", icon: "mail" }
+  ],
+  experiences: [
     {
+      id: "rsud-sambas",
       period: "2023 — Sekarang",
-      title: "IT System Administrator & SIMRS Developer",
+      role: "IT Programmer & SIMRS Khanza Specialist",
       organization: "RSUD Sambas",
       location: "Sambas, Kalimantan Barat",
       type: "Full-Time",
-      highlights: [
-        "Mengembangkan dan memelihara modul kustom SIMRS Khanza berbasis Java Swing (JDK 15) dan optimasi query MariaDB/MySQL untuk layanan rawat jalan, rawat inap, dan penunjang medis.",
-        "Merancang dan mengimplementasikan bridging API SATUSEHAT Kemenkes (FHIR R4) mencakup pengiriman data Encounter, Condition, Observation, serta e-Resep (MedicationRequest).",
-        "Mengintegrasikan server PACS Orthanc DICOM dengan alur kerja radiologi rumah sakit serta menyusun kurikulum & evaluasi In-House Training (IHT) SIMRS Khanza bagi 100+ tenaga kesehatan."
-      ]
+      description: "Bertanggung jawab atas pemeliharaan, kustomisasi fitur klinis/administratif, dan interoperabilitas data kesehatan pada SIMRS Khanza.",
+      achievements: [
+        "Mengembangkan dan memodifikasi modul aplikasi desktop Java Swing pada SIMRS Khanza sesuai alur pelayanan poli, rawat inap, IGD, dan penunjang medis.",
+        "Merancang dan mengintegrasikan bridging REST API SATUSEHAT Kemenkes (standar HL7 FHIR R4) untuk pengiriman data Encounter, Condition, Observation, dan Medication.",
+        "Melakukan optimasi kueri database MySQL/MariaDB serta perancangan cetakan rekam medis dan billing rumah sakit menggunakan JasperReports.",
+        "Menyusun dokumentasi teknis, materi pelatihan, serta menjadi fasilitator In-House Training (IHT) SIMRS Khanza bagi tenaga kesehatan dan staf administrasi."
+      ],
+      tags: ["Java Swing", "SIMRS Khanza", "MySQL/MariaDB", "SATUSEHAT FHIR R4", "JasperReports"]
     },
     {
-      period: "2022 — Sekarang",
-      title: "Founder, IT Technician & Digital Illustrator",
-      organization: "Setingkat Studio",
+      id: "setingkat",
+      period: "2021 — Sekarang",
+      role: "Founder, PC Technician & Graphic Designer",
+      organization: "Setingkat (Independent IT & Design)",
       location: "Sambas, Kalimantan Barat",
-      type: "Independent Venture",
-      highlights: [
-        "Menangani perakitan PC kustom, instalasi sistem operasi & perangkat lunak produktivitas, serta pemeliharaan termal (cleaning & repasting) perangkat keras.",
-        "Memproduksi ilustrasi digital bergaya WPAP (Wedha's Pop Art Portrait), desain poster acara, identitas visual, serta konten rekap video pendek untuk kebutuhan promosi."
+      type: "Independent",
+      description: "Menyediakan layanan teknis perangkat keras komputer serta produksi aset visual digital untuk klien personal maupun instansi.",
+      achievements: [
+        "Menangani perakitan PC kustom, instalasi sistem operasi Windows & aplikasi produktivitas, optimasi performa, pembersihan hardware, serta repasting termal CPU/GPU.",
+        "Memproduksi karya ilustrasi WPAP (Wedha's Pop Art Portrait), poster promosi kegiatan, infografis kesehatan, dan video rekap acara menggunakan Adobe Illustrator, Photoshop, CorelDRAW, dan CapCut."
+      ],
+      tags: ["PC Hardware", "Troubleshooting", "Adobe Illustrator", "CorelDRAW", "WPAP Art"]
+    }
+  ],
+  education: [
+    {
+      degree: "Diploma III (A.Md.Kom) — Teknik Informatika / Manajemen Informatika",
+      institution: "Politeknik Negeri Sambas",
+      period: "Lulus",
+      note: "Fokus pada rekayasa perangkat lunak, basis data relasional, dan jaringan komputer."
+    }
+  ],
+  skillCategories: [
+    {
+      title: "Healthcare IT & Backend",
+      icon: "database",
+      skills: [
+        { name: "SIMRS Khanza Customization", level: "Expert" },
+        { name: "Java Swing (JDK 15 / NetBeans)", level: "Advanced" },
+        { name: "SATUSEHAT HL7 FHIR R4 API", level: "Advanced" },
+        { name: "MySQL / MariaDB Optimization", level: "Advanced" },
+        { name: "JasperReports & iReport", level: "Advanced" },
+        { name: "PHP (CodeIgniter) & REST API", level: "Intermediate" }
+      ]
+    },
+    {
+      title: "Frontend & Modern Web",
+      icon: "layout",
+      skills: [
+        { name: "React JS & State Management (Recoil)", level: "Intermediate" },
+        { name: "Tailwind CSS & Responsive UI", level: "Advanced" },
+        { name: "JavaScript (ES6+) & HTML5/CSS3", level: "Advanced" },
+        { name: "Git, GitHub & GitHub Pages", level: "Advanced" }
+      ]
+    },
+    {
+      title: "Infrastructure, Hardware & Design",
+      icon: "cpu",
+      skills: [
+        { name: "PC Assembly, Diagnostics & Tuning", level: "Expert" },
+        { name: "Windows Server / Linux Basic Admin", level: "Intermediate" },
+        { name: "Adobe Illustrator & CorelDRAW (WPAP)", level: "Advanced" },
+        { name: "Adobe Photoshop & CapCut Video", level: "Advanced" }
       ]
     }
   ],
-
-  // Ubah angka `level` (0 - 100), teks persentase dan panjang grafik bar otomatis menyesuaikan
-  SKILLS_DATA: [
+  projects: [
     {
-      name: "Java (JDK 15) & Swing UI",
-      category: "Hospital & Backend",
-      level: 92,
-      detail: "Kustomisasi modul SIMRS Khanza, integrasi JasperReports, dan pemrosesan transaksi klinis."
-    },
-    {
-      name: "MySQL / MariaDB Optimization",
-      category: "Hospital & Backend",
-      level: 90,
-      detail: "Perancangan skema relasional, indexing, serta optimasi query laporan billing & SOAPIE."
-    },
-    {
-      name: "SATUSEHAT FHIR R4 & REST API",
-      category: "Hospital & Backend",
-      level: 88,
-      detail: "Bridging rekam medis elektronik, autentikasi OAuth2, dan validasi payload standar Kemenkes."
-    },
-    {
-      name: "Orthanc PACS & DICOM Bridging",
-      category: "Hospital & Backend",
-      level: 84,
-      detail: "Integrasi citra medis radiologi ke sistem informasi rumah sakit secara real-time."
-    },
-    {
-      name: "React JS & Recoil State Management",
-      category: "Frontend & Web",
-      level: 86,
-      detail: "Pengembangan aplikasi web reaktif, komponen modular, dan manajemen state atomik."
-    },
-    {
-      name: "Tailwind CSS & Responsive Bento UI",
-      category: "Frontend & Web",
-      level: 91,
-      detail: "Antarmuka modern minimalis yang ringan, aksesibel, dan responsif di berbagai layar."
-    },
-    {
-      name: "Google Apps Script & Automation",
-      category: "Frontend & Web",
-      level: 85,
-      detail: "Otomatisasi evaluasi Pre-Test/Post-Test IHT, rekap nilai otomatis, dan integrasi Google Workspace."
-    },
-    {
-      name: "WPAP Vector Art & Adobe Illustrator",
-      category: "Design & Tools",
-      level: 94,
-      detail: "Pembuatan potret faset geometris penuh warna, poster promosi, dan aset vektor berlapis."
-    },
-    {
-      name: "PC Hardware Diagnostics & Servicing",
-      category: "Design & Tools",
-      level: 93,
-      detail: "Perakitan workstation, konfigurasi BIOS, troubleshooting perangkat keras, dan optimalisasi performa."
-    }
-  ],
-
-  PROJECTS_DATA: [
-    {
-      id: "simrs-satusehat",
-      title: "SIMRS Khanza — SATUSEHAT FHIR R4 Bridge",
-      category: "Hospital IT",
+      id: "satusehat-bridge",
+      title: "Modul Bridging SATUSEHAT FHIR R4 — SIMRS Khanza",
+      category: "Healthcare Interoperability",
       year: "2025 — 2026",
-      summary: "Modul integrasi pengiriman data kunjungan, diagnosis ICD-10, tanda vital, dan e-Resep ke platform SATUSEHAT secara terstruktur.",
-      tech: ["Java JDK 15", "Swing", "MariaDB", "REST JSON", "FHIR R4"],
-      impact: "Mempercepat sinkronisasi data rekam medis elektronik poliklinik dan farmasi dengan log monitoring status pengiriman."
+      summary: "Integrasi pengiriman resume medis elektronik dari SIMRS Khanza ke platform SATUSEHAT Kemenkes secara terstruktur dan tervalidasi.",
+      details: "Membangun layanan sinkronisasi otomatis dan manual berbasis Java untuk pemetaan kode ICD-10, SNOMED-CT, dan LOINC ke format JSON FHIR R4, lengkap dengan pencatatan log respons API dan validasi ID Organisasi/Lokasi/Praktisi.",
+      stack: ["Java Swing", "REST JSON", "FHIR R4", "MariaDB"],
+      repoUrl: "https://github.com/khsrul",
+      demoUrl: ""
     },
     {
-      id: "orthanc-pacs",
-      title: "Integrasi PACS Orthanc & JasperReports Radiologi",
-      category: "Hospital IT",
-      year: "2025",
-      summary: "Penghubung otomatis hasil pencitraan DICOM dari modalitas radiologi ke lembar hasil pemeriksaan pasien di SIMRS.",
-      tech: ["Orthanc DICOM", "Java", "JasperReports", "MySQL"],
-      impact: "Memangkas waktu distribusi hasil bacaan radiologi ke unit rawat jalan dan IGD tanpa proses manual berulang."
+      id: "simrs-custom-modules",
+      title: "Kustomisasi Modul Klinis & Billing SIMRS Khanza",
+      category: "Desktop Enterprise App",
+      year: "2023 — 2026",
+      summary: "Pengembangan antarmuka input rekam medis elektronik, validasi klaim, dan cetakan formulir rumah sakit berbasis JasperReports.",
+      details: "Menyesuaikan alur kerja pemeriksaan rawat jalan, farmasi, dan laboratorium agar mempercepat waktu pelayanan pasien serta mengurangi kesalahan entri data administrasi.",
+      stack: ["Java", "NetBeans 12", "MySQL", "JasperReports"],
+      repoUrl: "https://github.com/khsrul",
+      demoUrl: ""
     },
     {
-      id: "iht-assessment",
-      title: "Sistem Evaluasi Terpadu IHT SIMRS Khanza",
-      category: "Web & Automation",
+      id: "cv-web-portfolio",
+      title: "Personal CV & Portfolio Web (acul.my.id)",
+      category: "Frontend Web",
       year: "2026",
-      summary: "Alur otomatis Pre-Test dan Post-Test berbasis Google Forms & Apps Script untuk 100+ peserta pelatihan internal rumah sakit.",
-      tech: ["Google Apps Script", "JavaScript", "Google Sheets"],
-      impact: "Rekapitulasi nilai kelulusan peserta tersusun otomatis secara real-time untuk pelaporan diklat."
+      summary: "Website CV interaktif dengan arsitektur modular React, Recoil state management, Tailwind CSS, dan mode cetak dokumen A4.",
+      details: "Dirancang dengan navigasi floating sidebar yang responsif, dukungan tema terang/gelap, filter proyek interaktif, serta stylesheet khusus media cetak untuk menghasilkan dokumen CV siap unduh/print.",
+      stack: ["React", "Recoil JS", "Tailwind CSS", "GitHub Pages"],
+      repoUrl: "https://github.com/khsrul/cv-web",
+      demoUrl: "https://acul.my.id"
     },
     {
-      id: "setingkat-web",
-      title: "Setingkat Creative & IT Portfolio Platform",
-      category: "Web & Design",
+      id: "setingkat-showcase",
+      title: "Setingkat Studio — WPAP Art & IT Services Portal",
+      category: "Creative & Web",
       year: "2026",
-      summary: "Aplikasi web portofolio interaktif untuk menampilkan karya WPAP, poster acara, dan pemesanan layanan teknis langsung via WhatsApp.",
-      tech: ["React JS", "Tailwind CSS", "Responsive UI"],
-      impact: "Memudahkan calon klien meninjau katalog karya seni vektor dan memesan jasa secara langsung."
+      summary: "Halaman portofolio karya ilustrasi vektor WPAP, desain poster instansi, dan katalog layanan teknis komputer.",
+      details: "Menampilkan galeri karya desain dengan pratinjau lightbox detail, switcher tema terang/gelap, serta integrasi pemesanan langsung melalui WhatsApp.",
+      stack: ["React", "Tailwind CSS", "Adobe Illustrator", "CorelDRAW"],
+      repoUrl: "https://github.com/setingkat",
+      demoUrl: "https://setingkat.github.io"
     }
   ]
 };

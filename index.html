@@ -1,44 +1,38 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khasrul, A.Md.Kom — Hospital IT & Full-Stack System Integrator</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Khasrul (Acul) — IT Healthcare &amp; Software Developer</title>
+  <meta name="description" content="Personal CV & Portfolio Khasrul (Acul) — Pengembang SIMRS Khanza, Integrasi SATUSEHAT FHIR R4, Web & Desktop Developer, serta Teknisi Komputer & Desain Grafis." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
         },
       },
     };
   </script>
-  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-200">
   <div id="root">
-    <div class="min-h-screen flex items-center justify-center p-6">
+    <div id="app-loader" class="min-h-screen flex items-center justify-center p-6">
       <div class="flex flex-col items-center gap-3 text-slate-500">
-        <div class="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-        <p class="text-sm font-medium">Loading</p>
+        <div class="w-9 h-9 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-sm font-medium">Memuat CV &amp; Portfolio...</p>
       </div>
     </div>
   </div>
-
-  <!-- 1. Data & Konten (Edit bagian ini untuk mengubah teks, pengalaman, skills, proyek, foto, & file CV) -->
-  <script src="./js/data.js"></script>
-
-  <!-- 2. Utilitas (Path router /experience, Safe clipboard, & Ikon SVG) -->
-  <script src="./js/utils.js"></script>
-
-  <!-- 3. Loader React + Recoil JS & Bootstrapping Aplikasi -->
-  <script src="./js/bootstrap.js"></script>
+  <script src="js/bootstrap.js"></script>
 </body>
 </html>
