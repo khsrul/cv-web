@@ -148,6 +148,7 @@ window.CV_DATA = {
       category: "Desktop Application",
       year: "2023 — Sekarang",
       url: "",
+      repoUrl: "",
       screenshots: [],
       summary: "Pengembangan dan penyesuaian modul SIMRS Khanza berbasis Java Swing untuk memenuhi kebutuhan operasional rumah sakit.",
       tech: [
@@ -166,6 +167,7 @@ window.CV_DATA = {
       category: "Web Development",
       year: "2026 — Sekarang",
       url: "",
+      repoUrl: "",
       screenshots: [],
       summary: "Pengembangan dan penyesuaian fitur aplikasi web Sistem Informasi Manajemen Mutu rumah sakit menggunakan PHP dan CodeIgniter 3 dengan arsitektur HMVC.",
       tech: [
@@ -184,7 +186,8 @@ window.CV_DATA = {
       title: "Cafetaria — Web Application",
       category: "Personal Project",
       year: "Proyek Personal",
-      url: "https://github.com/khsrul/Cafetaria",
+      url: "https://cafetaria.acul.my.id",
+      repoUrl: "https://github.com/khsrul/Cafetaria",
       screenshots: [],
       summary: "Proyek aplikasi web pengelolaan kafe menggunakan React JS sebagai frontend dan CodeIgniter 4 sebagai backend.",
       tech: [

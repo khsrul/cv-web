@@ -330,6 +330,8 @@ window.initCVCommonComponents = function () {
     if (!project) return null;
 
     var currentShot = shots.length > 0 ? shots[Math.min(activeShot, shots.length - 1)] : null;
+    var modalRepoUrl = ((project.repoUrl || project.repo) || "").trim();
+    var modalSiteUrl = (project.url || "").trim();
 
     return e(
       "div",
@@ -450,22 +452,41 @@ window.initCVCommonComponents = function () {
             );
           })
         ),
-        (project.url || "").trim()
+        modalRepoUrl || modalSiteUrl
           ? e(
               "div",
-              { className: "pt-2 flex justify-end" },
-              e(
-                "a",
-                {
-                  href: project.url.trim(),
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                  className:
-                    "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors"
-                },
-                "Kunjungi Situs",
-                e(IconSvg, { name: "externalLink", className: "w-3.5 h-3.5" })
-              )
+              { className: "pt-2 flex items-center justify-end gap-2.5 flex-wrap" },
+              modalRepoUrl
+                ? e(
+                    "a",
+                    {
+                      href: modalRepoUrl,
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      className:
+                        "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-colors " +
+                        (isDark
+                          ? "bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700"
+                          : "bg-slate-100 border-slate-200 text-slate-800 hover:bg-slate-200")
+                    },
+                    e(IconSvg, { name: "github", className: "w-3.5 h-3.5" }),
+                    "Repo GitHub"
+                  )
+                : null,
+              modalSiteUrl
+                ? e(
+                    "a",
+                    {
+                      href: modalSiteUrl,
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      className:
+                        "inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors"
+                    },
+                    "Demo",
+                    e(IconSvg, { name: "externalLink", className: "w-3.5 h-3.5" })
+                  )
+                : null
             )
           : null
       )
