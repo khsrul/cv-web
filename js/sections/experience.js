@@ -9,6 +9,7 @@ window.initCVExperienceSection = function () {
   var EXPERIENCE_DATA = window.CV_DATA.EXPERIENCE_DATA;
   var STATE = window.CV_STATE;
   var ScrollReveal = window.CV_COMMON.ScrollReveal;
+  var IconSvg = window.CV_UTILS.IconSvg;
 
   function ExperienceSection() {
     var isDark = Recoil.useRecoilValue(STATE.themeState) === "dark";
@@ -26,15 +27,17 @@ window.initCVExperienceSection = function () {
         e(
           "div",
           { className: "rounded-3xl border p-6 sm:p-8 shadow-sm " + cardCls },
-          e("h2", { className: "text-2xl font-extrabold tracking-tight" }, "Pengalaman Kerja & Peran"),
+          e("h2", { className: "text-2xl font-extrabold tracking-tight" }, "Pengalaman Profesional"),
           e(
             "p",
             { className: "mt-1 text-sm " + subTextCls },
-            "Rekam jejak pengelolaan sistem informasi rumah sakit dan layanan teknologi mandiri."
+            "Pengalaman dalam pengembangan sistem informasi, pengelolaan infrastruktur IT, serta pengembangan usaha dan karya kreatif digital."
           )
         )
       ),
       EXPERIENCE_DATA.map(function (exp, idx) {
+        var siteUrl = (exp.url || "").trim();
+
         return e(
           ScrollReveal,
           { key: exp.organization + idx, delay: (idx + 1) * 60 },
@@ -88,7 +91,32 @@ window.initCVExperienceSection = function () {
                   e("span", null, point)
                 );
               })
-            )
+            ),
+            siteUrl
+              ? e(
+                  "div",
+                  {
+                    className:
+                      "mt-5 pt-4 border-t flex items-center justify-end " +
+                      (isDark ? "border-slate-800" : "border-slate-100")
+                  },
+                  e(
+                    "a",
+                    {
+                      href: siteUrl,
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      className:
+                        "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors " +
+                        (isDark
+                          ? "bg-slate-800 text-slate-200 hover:bg-blue-600 hover:text-white"
+                          : "bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white")
+                    },
+                    "Kunjungi Situs",
+                    e(IconSvg, { name: "externalLink", className: "w-3.5 h-3.5" })
+                  )
+                )
+              : null
           )
         );
       })

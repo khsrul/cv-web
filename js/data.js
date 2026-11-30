@@ -39,7 +39,7 @@ window.CV_DATA = {
   EXPERIENCE_DATA: [
     {
       period: "2023 — Sekarang",
-      title: "Pengolah Data Informasi",
+      title: "Pengolah Data dan Informasi",
       organization: "RSUD Sambas",
       location: "Sambas, Kalimantan Barat",
       type: "Full-Time",
@@ -56,6 +56,7 @@ window.CV_DATA = {
       organization: "Setingkat",
       location: "Sambas, Kalimantan Barat",
       type: "Independent Creative Brand",
+      url: "https://setingkat.web.id",
       highlights: [
         "Membangun dan mengembangkan brand Setingkat sebagai wadah kreatif untuk memasarkan karya ilustrasi digital dan layanan desain visual.",
         "Menghasilkan ilustrasi digital bergaya WPAP (Wedha's Pop Art Portrait), desain poster acara, serta materi visual untuk kebutuhan personal, komunitas, dan promosi."
@@ -133,7 +134,13 @@ window.CV_DATA = {
     }
   ],
 
-  // Isi `url` pada masing-masing proyek jika ingin menampilkan tombol "Kunjungi Situs" (kosongkan "" jika tidak ada tautan publik)
+  // Simpan foto screenshot proyek di folder assets/projects/, lalu daftarkan path-nya di `screenshots`
+  // Contoh:
+  // screenshots: [
+  //   { src: "./assets/projects/simrs-1.png", caption: "Tampilan modul SIMRS Khanza" },
+  //   "./assets/projects/simrs-2.png"
+  // ]
+  // Isi `url` jika ingin menampilkan tombol "Kunjungi Situs" (kosongkan "" jika tidak ada tautan publik)
   PROJECTS_DATA: [
     {
       id: "simrs-khanza-custom",
@@ -141,6 +148,7 @@ window.CV_DATA = {
       category: "Desktop Application",
       year: "2023 — Sekarang",
       url: "",
+      screenshots: [],
       summary: "Pengembangan dan penyesuaian modul SIMRS Khanza berbasis Java Swing untuk memenuhi kebutuhan operasional rumah sakit.",
       tech: [
         "Java",
@@ -158,6 +166,7 @@ window.CV_DATA = {
       category: "Web Development",
       year: "2023 — Sekarang",
       url: "",
+      screenshots: [],
       summary: "Pengembangan dan penyesuaian fitur aplikasi web Sistem Informasi Manajemen Mutu rumah sakit menggunakan PHP dan CodeIgniter 3 dengan arsitektur HMVC.",
       tech: [
         "PHP",
@@ -176,6 +185,7 @@ window.CV_DATA = {
       category: "Personal Project",
       year: "Proyek Personal",
       url: "https://github.com/khsrul/Cafetaria",
+      screenshots: [],
       summary: "Proyek aplikasi web pengelolaan kafe menggunakan React JS sebagai frontend dan CodeIgniter 4 sebagai backend.",
       tech: [
         "React JS",

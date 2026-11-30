@@ -16,7 +16,16 @@ window.initCVSkillsSection = function () {
     var setActiveFilter = filterHook[1];
     var skills = Recoil.useRecoilValue(STATE.filteredSkillsSelector);
 
-    var categories = ["All", "Hospital & Backend", "Frontend & Web", "Design & Tools"];
+    var categories = [
+        "All",
+        "Software Development",
+        "Frontend Development",
+        "Database Management",
+        "IT Infrastructure",
+        "Graphic Design",
+        "Creative Media"
+    ];
+    
     var cardCls = isDark
       ? "bg-slate-900/90 border-slate-800 text-slate-100"
       : "bg-white border-slate-200/90 text-slate-900";
@@ -41,7 +50,7 @@ window.initCVSkillsSection = function () {
               e(
                 "p",
                 { className: "mt-1 text-sm " + subTextCls },
-                "Keahlian teknis pengembangan sistem kesehatan, web modern, serta desain vektor."
+                "Kompetensi teknis dalam pengembangan sistem informasi, kustomisasi SIMRS, pengembangan aplikasi web, serta pengelolaan infrastruktur teknologi informasi."
               )
             ),
             e(

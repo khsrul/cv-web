@@ -294,12 +294,47 @@ window.initCVCommonComponents = function () {
     var project = modalHook[0];
     var setProject = modalHook[1];
 
+    var shots = [];
+    if (project) {
+      if (Array.isArray(project._normalizedScreenshots)) {
+        shots = project._normalizedScreenshots;
+      } else if (Array.isArray(project.screenshots)) {
+        project.screenshots.forEach(function (item, i) {
+          if (!item) return;
+          if (typeof item === "string" && item.trim()) {
+            shots.push({ src: item.trim(), caption: project.title + " — Screenshot " + (i + 1) });
+          } else if (typeof item === "object" && item.src && String(item.src).trim()) {
+            shots.push({
+              src: String(item.src).trim(),
+              caption: (item.caption && String(item.caption).trim()) || (project.title + " — Screenshot " + (i + 1))
+            });
+          }
+        });
+      }
+    }
+
+    var shotHook = React.useState(0);
+    var activeShot = shotHook[0];
+    var setActiveShot = shotHook[1];
+
+    React.useEffect(function () {
+      if (!project) {
+        setActiveShot(0);
+        return;
+      }
+      var initIdx = typeof project._initialShotIndex === "number" ? project._initialShotIndex : 0;
+      if (initIdx < 0 || initIdx >= shots.length) initIdx = 0;
+      setActiveShot(initIdx);
+    }, [project]);
+
     if (!project) return null;
+
+    var currentShot = shots.length > 0 ? shots[Math.min(activeShot, shots.length - 1)] : null;
 
     return e(
       "div",
       {
-        className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm",
+        className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto",
         onClick: function () { setProject(null); }
       },
       e(
@@ -307,7 +342,7 @@ window.initCVCommonComponents = function () {
         {
           onClick: function (ev) { ev.stopPropagation(); },
           className:
-            "w-full max-w-lg rounded-3xl border p-6 sm:p-8 shadow-2xl space-y-4 " +
+            "w-full max-w-2xl my-auto max-h-[90vh] overflow-y-auto rounded-3xl border p-6 sm:p-8 shadow-2xl space-y-4 " +
             (isDark ? "bg-slate-900 border-slate-800 text-slate-100" : "bg-white border-slate-200 text-slate-900")
         },
         e(
@@ -325,12 +360,65 @@ window.initCVCommonComponents = function () {
               type: "button",
               onClick: function () { setProject(null); },
               className:
-                "w-9 h-9 rounded-xl flex items-center justify-center " +
+                "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 " +
                 (isDark ? "bg-slate-800 text-slate-400 hover:text-white" : "bg-slate-100 text-slate-600 hover:text-slate-900")
             },
             e(IconSvg, { name: "close", className: "w-4 h-4" })
           )
         ),
+        currentShot
+          ? e(
+              "div",
+              { className: "space-y-2.5" },
+              e(
+                "div",
+                {
+                  className:
+                    "w-full h-56 sm:h-72 rounded-2xl overflow-hidden border " +
+                    (isDark ? "bg-slate-800/80 border-slate-700" : "bg-slate-100 border-slate-200")
+                },
+                e("img", {
+                  src: currentShot.src,
+                  alt: currentShot.caption,
+                  className: "w-full h-full object-contain"
+                })
+              ),
+              e(
+                "p",
+                { className: "text-xs text-center font-medium " + (isDark ? "text-slate-400" : "text-slate-500") },
+                currentShot.caption
+              ),
+              shots.length > 1
+                ? e(
+                    "div",
+                    { className: "flex items-center justify-center gap-2 flex-wrap pt-1" },
+                    shots.map(function (s, idx) {
+                      var isSelected = idx === Math.min(activeShot, shots.length - 1);
+                      return e(
+                        "button",
+                        {
+                          key: s.src + "-" + idx,
+                          type: "button",
+                          onClick: function () { setActiveShot(idx); },
+                          className:
+                            "w-16 h-11 rounded-xl overflow-hidden border-2 transition-all " +
+                            (isSelected
+                              ? "border-blue-600 ring-2 ring-blue-500/30"
+                              : isDark
+                              ? "border-slate-700 opacity-70 hover:opacity-100"
+                              : "border-slate-200 opacity-75 hover:opacity-100")
+                        },
+                        e("img", {
+                          src: s.src,
+                          alt: s.caption,
+                          className: "w-full h-full object-cover"
+                        })
+                      );
+                    })
+                  )
+                : null
+            )
+          : null,
         e(
           "p",
           { className: "text-sm leading-relaxed " + (isDark ? "text-slate-300" : "text-slate-600") },

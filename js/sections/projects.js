@@ -1,14 +1,35 @@
 // ============================================================================
-// HALAMAN TAB: PROJECTS (FILTER, KUNJUNGI SITUS, & MODAL DETAIL)
+// HALAMAN TAB: PROJECTS (FILTER, SCREENSHOT PROYEK, KUNJUNGI SITUS, & MODAL)
 // ============================================================================
 
 window.initCVProjectsSection = function () {
   var React = window.React;
   var Recoil = window.Recoil;
   var e = React.createElement;
+  var DATA = window.CV_DATA;
   var STATE = window.CV_STATE;
   var ScrollReveal = window.CV_COMMON.ScrollReveal;
   var IconSvg = window.CV_UTILS.IconSvg;
+
+  function normalizeScreenshots(proj) {
+    var list = [];
+    if (Array.isArray(proj.screenshots)) {
+      proj.screenshots.forEach(function (item, i) {
+        if (!item) return;
+        if (typeof item === "string" && item.trim()) {
+          list.push({ src: item.trim(), caption: proj.title + " — Screenshot " + (i + 1) });
+        } else if (typeof item === "object" && item.src && String(item.src).trim()) {
+          list.push({
+            src: String(item.src).trim(),
+            caption: (item.caption && String(item.caption).trim()) || (proj.title + " — Screenshot " + (i + 1))
+          });
+        }
+      });
+    } else if (proj.image && String(proj.image).trim()) {
+      list.push({ src: String(proj.image).trim(), caption: proj.title });
+    }
+    return list;
+  }
 
   function ProjectsSection() {
     var isDark = Recoil.useRecoilValue(STATE.themeState) === "dark";
@@ -18,11 +39,31 @@ window.initCVProjectsSection = function () {
     var projects = Recoil.useRecoilValue(STATE.filteredProjectsSelector);
     var setSelectedProject = Recoil.useRecoilState(STATE.selectedProjectModalState)[1];
 
-    var filters = ["All", "Hospital IT", "Web & Automation", "Web & Design"];
+    var dynamicCats = ["All"];
+    (DATA.PROJECTS_DATA || []).forEach(function (p) {
+      if (p.category && dynamicCats.indexOf(p.category) === -1) {
+        dynamicCats.push(p.category);
+      }
+    });
+    
+    var filters = dynamicCats.length > 1
+    ? dynamicCats
+    : ["All", "Desktop Application", "Web Development", "Personal Project"];
+
     var cardCls = isDark
       ? "bg-slate-900/90 border-slate-800 text-slate-100"
       : "bg-white border-slate-200/90 text-slate-900";
     var subTextCls = isDark ? "text-slate-400" : "text-slate-600";
+
+    function openProjectAtShot(proj, shotIdx) {
+      var shots = normalizeScreenshots(proj);
+      setSelectedProject(
+        Object.assign({}, proj, {
+          _normalizedScreenshots: shots,
+          _initialShotIndex: typeof shotIdx === "number" ? shotIdx : 0
+        })
+      );
+    }
 
     return e(
       "div",
@@ -39,11 +80,11 @@ window.initCVProjectsSection = function () {
             e(
               "div",
               null,
-              e("h2", { className: "text-2xl font-extrabold tracking-tight" }, "Studi Kasus & Proyek"),
+              e("h2", { className: "text-2xl font-extrabold tracking-tight" }, "Proyek dan Pengalaman Implementasi"),
               e(
                 "p",
                 { className: "mt-1 text-sm " + subTextCls },
-                "Implementasi solusi sistem informasi rumah sakit, otomatisasi pelatihan, dan web portofolio."
+                "Pengalaman dalam membangun, mengembangkan, dan mengoptimalkan aplikasi sistem informasi untuk kebutuhan operasional rumah sakit dan layanan digital."
               )
             ),
             e(
@@ -77,6 +118,9 @@ window.initCVProjectsSection = function () {
         { className: "grid grid-cols-1 md:grid-cols-2 gap-5" },
         projects.map(function (proj, idx) {
           var siteUrl = (proj.url || "").trim();
+          var shots = normalizeScreenshots(proj);
+          var hasShots = shots.length > 0;
+
           return e(
             ScrollReveal,
             { key: proj.id + activeFilter, delay: idx * 50 },
@@ -90,6 +134,67 @@ window.initCVProjectsSection = function () {
               e(
                 "div",
                 null,
+                hasShots
+                  ? e(
+                      "div",
+                      { className: "mb-4 space-y-2" },
+                      e(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: function () { openProjectAtShot(proj, 0); },
+                          className:
+                            "group relative w-full h-44 rounded-2xl overflow-hidden border text-left block " +
+                            (isDark ? "bg-slate-800/80 border-slate-700/80" : "bg-slate-100 border-slate-200/80")
+                        },
+                        e("img", {
+                          src: shots[0].src,
+                          alt: shots[0].caption,
+                          loading: "lazy",
+                          className: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        }),
+                        shots.length > 1
+                          ? e(
+                              "span",
+                              {
+                                className:
+                                  "absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[11px] font-bold backdrop-blur-md " +
+                                  (isDark
+                                    ? "bg-slate-950/80 text-slate-100 border border-slate-700/80"
+                                    : "bg-white/90 text-slate-800 border border-slate-200")
+                              },
+                              shots.length + " Foto"
+                            )
+                          : null
+                      ),
+                      shots.length > 1
+                        ? e(
+                            "div",
+                            { className: "flex items-center gap-2 overflow-x-auto pb-0.5" },
+                            shots.map(function (shot, sIdx) {
+                              return e(
+                                "button",
+                                {
+                                  key: shot.src + "-" + sIdx,
+                                  type: "button",
+                                  onClick: function () { openProjectAtShot(proj, sIdx); },
+                                  title: shot.caption,
+                                  className:
+                                    "w-14 h-10 rounded-lg overflow-hidden border shrink-0 transition-all hover:ring-2 hover:ring-blue-500 " +
+                                    (isDark ? "bg-slate-800 border-slate-700" : "bg-slate-100 border-slate-200")
+                                },
+                                e("img", {
+                                  src: shot.src,
+                                  alt: shot.caption,
+                                  loading: "lazy",
+                                  className: "w-full h-full object-cover"
+                                })
+                              );
+                            })
+                          )
+                        : null
+                    )
+                  : null,
                 e(
                   "div",
                   { className: "flex items-center justify-between gap-2 text-xs font-semibold" },
@@ -144,7 +249,7 @@ window.initCVProjectsSection = function () {
                   "button",
                   {
                     type: "button",
-                    onClick: function () { setSelectedProject(proj); },
+                    onClick: function () { openProjectAtShot(proj, 0); },
                     className:
                       "inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"
                   },
