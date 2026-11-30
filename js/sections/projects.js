@@ -1,139 +1,133 @@
-(function () {
+// ============================================================================
+// HALAMAN TAB: PROJECTS (FILTER & MODAL DETAIL)
+// ============================================================================
+
+window.initCVProjectsSection = function () {
   var React = window.React;
   var Recoil = window.Recoil;
-  var CVData = window.CVData;
-  var CVState = window.CVState;
-  var SectionHeading = window.CVCommon.SectionHeading;
-  var Icon = window.CVCommon.Icon;
   var e = React.createElement;
+  var STATE = window.CV_STATE;
+  var ScrollReveal = window.CV_COMMON.ScrollReveal;
+  var IconSvg = window.CV_UTILS.IconSvg;
 
   function ProjectsSection() {
-    var filterPair = Recoil.useRecoilState(CVState.projectFilterState);
-    var activeFilter = filterPair[0];
-    var setFilter = filterPair[1];
+    var isDark = Recoil.useRecoilValue(STATE.themeState) === "dark";
+    var filterHook = Recoil.useRecoilState(STATE.projectFilterState);
+    var activeFilter = filterHook[0];
+    var setActiveFilter = filterHook[1];
+    var projects = Recoil.useRecoilValue(STATE.filteredProjectsSelector);
+    var setSelectedProject = Recoil.useRecoilState(STATE.selectedProjectModalState)[1];
 
-    var projects = Recoil.useRecoilValue(CVState.filteredProjectsSelector);
-    var selectedPair = Recoil.useRecoilState(CVState.selectedProjectState);
-    var setSelectedProject = selectedPair[1];
-
-    var categories = ["Semua"].concat(
-      Array.from(
-        new Set(
-          CVData.projects.map(function (p) {
-            return p.category;
-          })
-        )
-      )
-    );
+    var filters = ["All", "Hospital IT", "Web & Automation", "Web & Design"];
+    var cardCls = isDark
+      ? "bg-slate-900/90 border-slate-800 text-slate-100"
+      : "bg-white border-slate-200/90 text-slate-900";
+    var subTextCls = isDark ? "text-slate-400" : "text-slate-600";
 
     return e(
-      "section",
-      {
-        id: "projects",
-        className:
-          "scroll-mt-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10 shadow-sm"
-      },
+      "div",
+      { className: "space-y-6" },
       e(
-        "div",
-        { className: "flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6" },
-        e(SectionHeading, {
-          eyebrow: "Portofolio Pilihan",
-          title: "Proyek & Implementasi"
-        }),
+        ScrollReveal,
+        { delay: 0 },
         e(
           "div",
-          { className: "no-print flex flex-wrap gap-2 mb-6 sm:mb-6" },
-          categories.map(function (cat) {
-            var isSelected = activeFilter === cat;
-            return e(
-              "button",
-              {
-                key: cat,
-                type: "button",
-                onClick: function () { setFilter(cat); },
-                className:
-                  "px-3 py-1.5 rounded-xl text-xs font-semibold transition " +
-                  (isSelected
-                    ? "bg-blue-600 text-white"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700")
-              },
-              cat
-            );
-          })
+          { className: "rounded-3xl border p-6 sm:p-8 shadow-sm " + cardCls },
+          e(
+            "div",
+            { className: "flex flex-col md:flex-row md:items-center justify-between gap-4" },
+            e(
+              "div",
+              null,
+              e("h2", { className: "text-2xl font-extrabold tracking-tight" }, "Studi Kasus & Proyek"),
+              e(
+                "p",
+                { className: "mt-1 text-sm " + subTextCls },
+                "Implementasi solusi sistem informasi rumah sakit, otomatisasi pelatihan, dan web portofolio."
+              )
+            ),
+            e(
+              "div",
+              { className: "flex flex-wrap gap-2" },
+              filters.map(function (cat) {
+                var selected = activeFilter === cat;
+                return e(
+                  "button",
+                  {
+                    key: cat,
+                    type: "button",
+                    onClick: function () { setActiveFilter(cat); },
+                    className:
+                      "px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all " +
+                      (selected
+                        ? "bg-blue-600 text-white shadow-sm"
+                        : isDark
+                        ? "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200")
+                  },
+                  cat
+                );
+              })
+            )
+          )
         )
       ),
       e(
         "div",
         { className: "grid grid-cols-1 md:grid-cols-2 gap-5" },
-        projects.map(function (proj) {
+        projects.map(function (proj, idx) {
           return e(
-            "article",
-            {
-              key: proj.id,
-              onClick: function () { setSelectedProject(proj); },
-              className:
-                "group cursor-pointer p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 hover:border-blue-500/50 dark:hover:border-blue-500/50 transition flex flex-col justify-between"
-            },
+            ScrollReveal,
+            { key: proj.id + activeFilter, delay: idx * 50 },
             e(
-              "div",
-              null,
+              "article",
+              {
+                className:
+                  "h-full flex flex-col justify-between rounded-3xl border p-6 shadow-sm transition-all hover:border-blue-500/50 " +
+                  cardCls
+              },
               e(
                 "div",
-                { className: "flex items-center justify-between gap-2 mb-2" },
+                null,
                 e(
-                  "span",
-                  {
-                    className:
-                      "text-xs font-semibold text-blue-600 dark:text-blue-400"
-                  },
-                  proj.category
+                  "div",
+                  { className: "flex items-center justify-between gap-2 text-xs font-semibold" },
+                  e("span", { className: "text-blue-600 dark:text-blue-400" }, proj.category),
+                  e("span", { className: subTextCls }, proj.year)
                 ),
+                e("h3", { className: "mt-2 text-lg font-bold" }, proj.title),
+                e("p", { className: "mt-2 text-sm leading-relaxed " + subTextCls }, proj.summary),
                 e(
-                  "span",
-                  { className: "text-xs font-mono text-slate-400" },
-                  proj.year
+                  "div",
+                  { className: "mt-4 flex flex-wrap gap-1.5" },
+                  proj.tech.map(function (t) {
+                    return e(
+                      "span",
+                      {
+                        key: t,
+                        className:
+                          "px-2.5 py-1 rounded-lg text-xs font-medium " +
+                          (isDark ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-700")
+                      },
+                      t
+                    );
+                  })
                 )
               ),
               e(
-                "h3",
-                {
-                  className:
-                    "text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition mb-2"
-                },
-                proj.title
-              ),
-              e(
-                "p",
-                { className: "text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" },
-                proj.summary
-              )
-            ),
-            e(
-              "div",
-              { className: "flex items-center justify-between gap-3 pt-3 border-t border-slate-200/60 dark:border-slate-800" },
-              e(
                 "div",
-                { className: "flex flex-wrap gap-1.5" },
-                proj.stack.map(function (tech) {
-                  return e(
-                    "span",
-                    {
-                      key: tech,
-                      className:
-                        "px-2 py-0.5 text-[11px] font-mono rounded-md bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700"
-                    },
-                    tech
-                  );
-                })
-              ),
-              e(
-                "span",
-                {
-                  className:
-                    "no-print inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 shrink-0"
-                },
-                "Detail",
-                e(Icon, { name: "external", className: "w-3.5 h-3.5" })
+                { className: "mt-5 pt-4 border-t flex justify-end " + (isDark ? "border-slate-800" : "border-slate-100") },
+                e(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: function () { setSelectedProject(proj); },
+                    className:
+                      "inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                  },
+                  "Detail Implementasi",
+                  e(IconSvg, { name: "arrowRight", className: "w-3.5 h-3.5" })
+                )
               )
             )
           );
@@ -142,5 +136,6 @@
     );
   }
 
-  window.CVProjectsSection = ProjectsSection;
-})();
+  window.CV_SECTIONS = window.CV_SECTIONS || {};
+  window.CV_SECTIONS.ProjectsSection = ProjectsSection;
+};
