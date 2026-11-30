@@ -131,61 +131,60 @@ window.CV_DATA = {
       level: 60,
       detail: "Penyuntingan video pendek untuk dokumentasi dan kebutuhan konten promosi."
     }
-  ]
+  ],
 
   // Isi `url` pada masing-masing proyek jika ingin menampilkan tombol "Kunjungi Situs" (kosongkan "" jika tidak ada tautan publik)
-  
-PROJECTS_DATA: [
-  {
-    id: "simrs-khanza-custom",
-    title: "Custom Development — SIMRS Khanza",
-    category: "Desktop Application",
-    year: "2023 — Sekarang",
-    url: "",
-    summary: "Pengembangan dan penyesuaian modul SIMRS Khanza berbasis Java Swing untuk memenuhi kebutuhan operasional rumah sakit.",
-    tech: [
-      "Java",
-      "Java Swing",
-      "JDK 15",
-      "MariaDB",
-      "MySQL",
-      "JasperReports"
-    ],
-    impact: "Mendukung penyesuaian alur kerja dan kebutuhan informasi pada layanan rawat jalan, rawat inap, serta unit penunjang medis."
-  },
-  {
-    id: "simutu",
-    title: "Sistem Informasi Manajemen Mutu (SIMUTU)",
-    category: "Web Development",
-    year: "2023 — Sekarang",
-    url: "",
-    summary: "Pengembangan dan penyesuaian fitur aplikasi web Sistem Informasi Manajemen Mutu rumah sakit menggunakan PHP dan CodeIgniter 3 dengan arsitektur HMVC.",
-    tech: [
-      "PHP",
-      "CodeIgniter 3",
-      "HMVC",
-      "MySQL",
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    impact: "Mendukung digitalisasi pengelolaan data dan kebutuhan administrasi manajemen mutu rumah sakit."
-  },
-  {
-    id: "cafetaria",
-    title: "Cafetaria — Web Application",
-    category: "Personal Project",
-    year: "Proyek Personal",
-    url: "https://github.com/khsrul/Cafetaria",
-    summary: "Proyek aplikasi web pengelolaan kafe menggunakan React JS sebagai frontend dan CodeIgniter 4 sebagai backend.",
-    tech: [
-      "React JS",
-      "Recoil",
-      "CodeIgniter 4",
-      "Axios",
-      "React Bootstrap"
-    ],
-    impact: "Menjadi implementasi pengalaman pengembangan aplikasi web dengan teknologi frontend React dan backend PHP."
-  }
-]
+  PROJECTS_DATA: [
+    {
+      id: "simrs-khanza-custom",
+      title: "Custom Development — SIMRS Khanza",
+      category: "Desktop Application",
+      year: "2023 — Sekarang",
+      url: "",
+      summary: "Pengembangan dan penyesuaian modul SIMRS Khanza berbasis Java Swing untuk memenuhi kebutuhan operasional rumah sakit.",
+      tech: [
+        "Java",
+        "Java Swing",
+        "JDK 15",
+        "MariaDB",
+        "MySQL",
+        "JasperReports"
+      ],
+      impact: "Mendukung penyesuaian alur kerja dan kebutuhan informasi pada layanan rawat jalan, rawat inap, serta unit penunjang medis."
+    },
+    {
+      id: "simutu",
+      title: "Sistem Informasi Manajemen Mutu (SIMUTU)",
+      category: "Web Development",
+      year: "2023 — Sekarang",
+      url: "",
+      summary: "Pengembangan dan penyesuaian fitur aplikasi web Sistem Informasi Manajemen Mutu rumah sakit menggunakan PHP dan CodeIgniter 3 dengan arsitektur HMVC.",
+      tech: [
+        "PHP",
+        "CodeIgniter 3",
+        "HMVC",
+        "MySQL",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      impact: "Mendukung digitalisasi pengelolaan data dan kebutuhan administrasi manajemen mutu rumah sakit."
+    },
+    {
+      id: "cafetaria",
+      title: "Cafetaria — Web Application",
+      category: "Personal Project",
+      year: "Proyek Personal",
+      url: "https://github.com/khsrul/Cafetaria",
+      summary: "Proyek aplikasi web pengelolaan kafe menggunakan React JS sebagai frontend dan CodeIgniter 4 sebagai backend.",
+      tech: [
+        "React JS",
+        "Recoil",
+        "CodeIgniter 4",
+        "Axios",
+        "React Bootstrap"
+      ],
+      impact: "Menjadi implementasi pengalaman pengembangan aplikasi web dengan teknologi frontend React dan backend PHP."
+    }
+  ]
 };
