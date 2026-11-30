@@ -45,10 +45,10 @@ window.initCVProjectsSection = function () {
         dynamicCats.push(p.category);
       }
     });
-    
+
     var filters = dynamicCats.length > 1
-    ? dynamicCats
-    : ["All", "Desktop Application", "Web Development", "Personal Project"];
+      ? dynamicCats
+      : ["All", "Desktop Application", "Web Development", "Personal Project"];
 
     var cardCls = isDark
       ? "bg-slate-900/90 border-slate-800 text-slate-100"
@@ -278,6 +278,7 @@ window.initCVProjectsSection = function () {
                   e(IconSvg, { name: "arrowRight", className: "w-3.5 h-3.5" })
                 )
               )
+            )
           );
         })
       )
