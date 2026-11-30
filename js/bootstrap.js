@@ -30,6 +30,107 @@
     });
   }
 
+  function isRecoilReady() {
+    return Boolean(
+      window.Recoil &&
+      typeof window.Recoil.RecoilRoot === "function" &&
+      typeof window.Recoil.atom === "function" &&
+      typeof window.Recoil.selector === "function" &&
+      typeof window.Recoil.useRecoilState === "function" &&
+      typeof window.Recoil.useRecoilValue === "function"
+    );
+  }
+
+  function installRecoilShimIfNeeded() {
+    if (isRecoilReady()) return;
+    var React = window.React;
+    if (!React) return;
+
+    var StoreContext = React.createContext(null);
+
+    function RecoilRoot(props) {
+      var listenersRef = React.useRef([]);
+      var valuesRef = React.useRef({});
+      var store = React.useMemo(function () {
+        return {
+          get: function (node) {
+            if (node && node._isSelector) {
+              return node._get({
+                get: function (dep) {
+                  return store.get(dep);
+                }
+              });
+            }
+            if (!Object.prototype.hasOwnProperty.call(valuesRef.current, node.key)) {
+              valuesRef.current[node.key] = node.default;
+            }
+            return valuesRef.current[node.key];
+          },
+          set: function (node, updater) {
+            var prev = store.get(node);
+            var next = typeof updater === "function" ? updater(prev) : updater;
+            if (prev !== next) {
+              valuesRef.current[node.key] = next;
+              listenersRef.current.slice().forEach(function (fn) {
+                try { fn(); } catch (e) {}
+              });
+            }
+          },
+          subscribe: function (fn) {
+            listenersRef.current.push(fn);
+            return function () {
+              listenersRef.current = listenersRef.current.filter(function (item) {
+                return item !== fn;
+              });
+            };
+          }
+        };
+      }, []);
+
+      return React.createElement(StoreContext.Provider, { value: store }, props.children);
+    }
+
+    function atom(config) {
+      return { key: config.key, default: config.default, _isSelector: false };
+    }
+
+    function selector(config) {
+      return { key: config.key, _get: config.get, _isSelector: true };
+    }
+
+    function useRecoilValue(node) {
+      var store = React.useContext(StoreContext);
+      var state = React.useState(0);
+      var forceUpdate = state[1];
+
+      React.useEffect(function () {
+        if (!store) return;
+        return store.subscribe(function () {
+          forceUpdate(function (n) { return n + 1; });
+        });
+      }, [store]);
+
+      return store ? store.get(node) : node.default;
+    }
+
+    function useRecoilState(node) {
+      var store = React.useContext(StoreContext);
+      var val = useRecoilValue(node);
+      var setter = React.useCallback(function (updater) {
+        if (store) store.set(node, updater);
+      }, [store, node]);
+      return [val, setter];
+    }
+
+    window.Recoil = {
+      RecoilRoot: RecoilRoot,
+      atom: atom,
+      selector: selector,
+      useRecoilValue: useRecoilValue,
+      useRecoilState: useRecoilState
+    };
+  }
+
   var base = getAssetPrefix();
 
   var reactUrls = [
@@ -62,8 +163,13 @@
 
   loadScriptSequential(reactUrls, 0)
     .then(function () { return loadScriptSequential(reactDomUrls, 0); })
-    .then(function () { return loadScriptSequential(recoilUrls, 0); })
     .then(function () {
+      return loadScriptSequential(recoilUrls, 0).catch(function () {
+        installRecoilShimIfNeeded();
+      });
+    })
+    .then(function () {
+      installRecoilShimIfNeeded();
       return localModules.reduce(function (chain, path) {
         return chain.then(function () {
           return loadScriptSequential([path], 0);

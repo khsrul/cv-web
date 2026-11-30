@@ -3,17 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — Halaman Tidak Ditemukan | Khasrul</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Khasrul, A.Md.Kom — Mengalihkan Halaman...</title>
+  <script>
+    (function () {
+      try {
+        var pathname = window.location.pathname || "/";
+        var search = window.location.search || "";
+        var hash = window.location.hash || "";
+        sessionStorage.setItem("cv_redirect_path", pathname + search + hash);
+        var parts = pathname.split("/").filter(Boolean);
+        var base = parts.length > 1 ? "/" + parts[0] + "/" : "/";
+        window.location.replace(window.location.origin + base);
+      } catch (err) {
+        window.location.replace("./index.html");
+      }
+    })();
+  </script>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800 flex items-center justify-center p-6">
-  <div class="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
-    <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-600 mb-3">404 Not Found</span>
-    <h1 class="text-2xl font-bold text-slate-900 mb-2">Halaman Tidak Ditemukan</h1>
-    <p class="text-sm text-slate-600 mb-6">Tautan yang kamu tuju tidak tersedia atau telah dipindahkan.</p>
-    <a href="/" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition">
-      Kembali ke Beranda
-    </a>
-  </div>
+<body>
+  <p>Loading</p>
 </body>
 </html>
