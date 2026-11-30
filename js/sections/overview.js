@@ -141,21 +141,24 @@ window.initCVOverviewSection = function () {
         "div",
         { className: "grid grid-cols-1 md:grid-cols-3 gap-5" },
         [
+          
+        [
           {
-            label: "Keahlian Utama",
-            value: "SIMRS Khanza & Sistem Informasi Rumah Sakit",
-            desc: "Berpengalaman dalam pengembangan, konfigurasi, dan kustomisasi SIMRS Khanza untuk mendukung optimalisasi proses bisnis serta kebutuhan operasional rumah sakit."
+            label: "Hospital IT & SIMRS",
+            value: "SIMRS Khanza & Hospital Information Systems",
+            desc: "Berpengalaman dalam pengembangan, kustomisasi, dan pemeliharaan modul SIMRS Khanza, serta mendukung pengelolaan sistem informasi dan kebutuhan operasional teknologi informasi rumah sakit."
           },
           {
             label: "Web Development",
-            value: "PHP Native, CodeIgniter, React JS & Recoil State",
-            desc: "Mengembangkan aplikasi web yang dinamis, responsif, dan interaktif dengan fokus pada fungsionalitas, efisiensi, serta pengalaman pengguna."
+            value: "PHP, CodeIgniter, React JS & Recoil",
+            desc: "Memiliki pengalaman dalam pengembangan dan penyesuaian aplikasi web menggunakan PHP, CodeIgniter, serta React JS dan Recoil, dengan perhatian pada fungsionalitas dan kemudahan penggunaan."
           },
           {
             label: "Graphic Design & Digital Art",
-            value: "WPAP Art & Poster Design",
-            desc: "Memiliki kemampuan dalam pembuatan ilustrasi digital, karya seni vektor WPAP, serta desain poster dengan mengutamakan kreativitas dan komunikasi visual."
+            value: "WPAP Illustration & Poster Design",
+            desc: "Mengembangkan karya ilustrasi digital bergaya WPAP, desain poster, dan materi visual untuk kebutuhan personal maupun promosi melalui brand kreatif Setingkat."
           }
+        ]
 
         ].map(function (item, idx) {
           return e(
