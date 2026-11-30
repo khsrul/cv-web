@@ -3,6 +3,13 @@
 // ============================================================================
 
 (function () {
+  function getAssetPrefix() {
+    if (window.CV_UTILS && typeof window.CV_UTILS.getBasePath === "function") {
+      return window.CV_UTILS.getBasePath();
+    }
+    return "./";
+  }
+
   function loadScriptSequential(urls, index) {
     return new Promise(function (resolve, reject) {
       if (index >= urls.length) {
@@ -23,6 +30,8 @@
     });
   }
 
+  var base = getAssetPrefix();
+
   var reactUrls = [
     "https://cdnjs.cloudflare.com/ajax/libs/react/17.0.2/umd/react.production.min.js",
     "https://cdn.jsdelivr.net/npm/react@17.0.2/umd/react.production.min.js",
@@ -41,14 +50,14 @@
   ];
 
   var localModules = [
-    "./js/state.js",
-    "./js/components/common.js",
-    "./js/sections/overview.js",
-    "./js/sections/experience.js",
-    "./js/sections/skills.js",
-    "./js/sections/projects.js",
-    "./js/sections/contact.js",
-    "./js/app.js"
+    base + "js/state.js",
+    base + "js/components/common.js",
+    base + "js/sections/overview.js",
+    base + "js/sections/experience.js",
+    base + "js/sections/skills.js",
+    base + "js/sections/projects.js",
+    base + "js/sections/contact.js",
+    base + "js/app.js"
   ];
 
   loadScriptSequential(reactUrls, 0)

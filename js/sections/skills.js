@@ -77,7 +77,7 @@ window.initCVSkillsSection = function () {
           var clampedLevel = Math.max(0, Math.min(100, Number(skill.level) || 0));
           return e(
             ScrollReveal,
-            { key: skill.name + activeFilter, delay: idx * 35 },
+            { key: skill.name + activeFilter, delay: idx * 45 },
             e(
               "div",
               { className: "h-full rounded-2xl border p-6 shadow-sm " + cardCls },

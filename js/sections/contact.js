@@ -87,7 +87,7 @@ window.initCVContactSection = function () {
         { className: "grid grid-cols-1 md:grid-cols-2 gap-6" },
         e(
           ScrollReveal,
-          { delay: 40 },
+          { delay: 50 },
           e(
             "div",
             { className: "h-full rounded-3xl border p-6 sm:p-8 shadow-sm space-y-5 " + cardCls },
@@ -205,7 +205,7 @@ window.initCVContactSection = function () {
         ),
         e(
           ScrollReveal,
-          { delay: 75 },
+          { delay: 95 },
           e(
             "form",
             {

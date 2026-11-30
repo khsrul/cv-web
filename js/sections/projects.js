@@ -78,7 +78,7 @@ window.initCVProjectsSection = function () {
         projects.map(function (proj, idx) {
           return e(
             ScrollReveal,
-            { key: proj.id + activeFilter, delay: idx * 40 },
+            { key: proj.id + activeFilter, delay: idx * 50 },
             e(
               "article",
               {

@@ -10,6 +10,7 @@ window.initCVOverviewSection = function () {
   var STATE = window.CV_STATE;
   var ScrollReveal = window.CV_COMMON.ScrollReveal;
   var IconSvg = window.CV_UTILS.IconSvg;
+  var navigateToTab = window.CV_UTILS.navigateToTab;
 
   function OverviewSection() {
     var isDark = Recoil.useRecoilValue(STATE.themeState) === "dark";
@@ -21,11 +22,7 @@ window.initCVOverviewSection = function () {
     var subTextCls = isDark ? "text-slate-400" : "text-slate-600";
 
     function goTo(tabId) {
-      setActiveTab(tabId);
-      try {
-        window.history.replaceState(null, "", "#" + tabId);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } catch (err) {}
+      navigateToTab(tabId, setActiveTab);
     }
 
     return e(
@@ -162,7 +159,7 @@ window.initCVOverviewSection = function () {
         ].map(function (item, idx) {
           return e(
             ScrollReveal,
-            { key: item.label, delay: (idx + 1) * 45 },
+            { key: item.label, delay: (idx + 1) * 55 },
             e(
               "div",
               {

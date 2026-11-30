@@ -27,11 +27,11 @@ window.CV_DATA = {
   },
 
   NAV_TABS: [
-    { id: "overview", label: "Overview" },
-    { id: "experience", label: "Experience" },
-    { id: "skills", label: "Skills" },
-    { id: "projects", label: "Projects" },
-    { id: "contact", label: "Contact" }
+    { id: "overview", label: "Overview", path: "/" },
+    { id: "experience", label: "Experience", path: "/experience" },
+    { id: "skills", label: "Skills", path: "/skills" },
+    { id: "projects", label: "Projects", path: "/projects" },
+    { id: "contact", label: "Contact", path: "/contact" }
   ],
 
   EXPERIENCE_DATA: [

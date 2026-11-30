@@ -1,5 +1,5 @@
 // ============================================================================
-// KOMPONEN UTAMA APLIKASI (SHELL, ROUTING TAB, DAN FOOTER)
+// KOMPONEN UTAMA APLIKASI (SHELL, ROUTING PATH /experience, DAN FOOTER)
 // ============================================================================
 
 window.initCVAppShell = function () {
@@ -14,7 +14,10 @@ window.initCVAppShell = function () {
   var SECTIONS = window.CV_SECTIONS;
 
   function CVAppContent() {
-    var activeTab = Recoil.useRecoilValue(STATE.activeTabState);
+    var tabHook = Recoil.useRecoilState(STATE.activeTabState);
+    var activeTab = tabHook[0];
+    var setActiveTab = tabHook[1];
+
     var theme = Recoil.useRecoilValue(STATE.themeState);
     var isDark = theme === "dark";
 
@@ -27,12 +30,22 @@ window.initCVAppShell = function () {
       }
     }, [isDark]);
 
+    React.useEffect(function () {
+      function handlePopState() {
+        setActiveTab(window.CV_UTILS.resolveTabFromUrl());
+      }
+      window.addEventListener("popstate", handlePopState);
+      return function () {
+        window.removeEventListener("popstate", handlePopState);
+      };
+    }, [setActiveTab]);
+
     function renderActivePage() {
-      if (activeTab === "experience") return e(SECTIONS.ExperienceSection);
-      if (activeTab === "skills") return e(SECTIONS.SkillsSection);
-      if (activeTab === "projects") return e(SECTIONS.ProjectsSection);
-      if (activeTab === "contact") return e(SECTIONS.ContactSection);
-      return e(SECTIONS.OverviewSection);
+      if (activeTab === "experience") return e(SECTIONS.ExperienceSection, { key: "experience" });
+      if (activeTab === "skills") return e(SECTIONS.SkillsSection, { key: "skills" });
+      if (activeTab === "projects") return e(SECTIONS.ProjectsSection, { key: "projects" });
+      if (activeTab === "contact") return e(SECTIONS.ContactSection, { key: "contact" });
+      return e(SECTIONS.OverviewSection, { key: "overview" });
     }
 
     return e(

@@ -9,6 +9,7 @@ window.initCVCommonComponents = function () {
   var DATA = window.CV_DATA;
   var STATE = window.CV_STATE;
   var IconSvg = window.CV_UTILS.IconSvg;
+  var navigateToTab = window.CV_UTILS.navigateToTab;
 
   function ScrollReveal(props) {
     var delay = props.delay || 0;
@@ -22,32 +23,52 @@ window.initCVCommonComponents = function () {
       var el = ref.current;
       if (!el) return;
 
-      if (typeof IntersectionObserver === "undefined") {
-        setVisible(true);
-        return;
+      var revealed = false;
+      var rafId = null;
+      var revealTimer = null;
+      var safetyTimer = null;
+      var observer = null;
+
+      function triggerReveal() {
+        if (revealed) return;
+        revealed = true;
+        rafId = window.requestAnimationFrame(function () {
+          rafId = window.requestAnimationFrame(function () {
+            setVisible(true);
+          });
+        });
       }
 
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              setVisible(true);
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.06, rootMargin: "0px 0px -16px 0px" }
-      );
+      function isInViewport() {
+        var rect = el.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        return rect.top <= vh + 40 && rect.bottom >= -40;
+      }
 
-      observer.observe(el);
+      if (isInViewport() || typeof IntersectionObserver === "undefined") {
+        revealTimer = setTimeout(triggerReveal, 20);
+      } else {
+        observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 0) + 40) {
+                triggerReveal();
+                if (observer) observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: "0px 0px 40px 0px" }
+        );
+        observer.observe(el);
 
-      var safetyTimer = setTimeout(function () {
-        setVisible(true);
-      }, 750 + delay);
+        safetyTimer = setTimeout(triggerReveal, 500 + delay);
+      }
 
       return function () {
-        observer.disconnect();
-        clearTimeout(safetyTimer);
+        if (observer) observer.disconnect();
+        if (rafId) window.cancelAnimationFrame(rafId);
+        if (revealTimer) clearTimeout(revealTimer);
+        if (safetyTimer) clearTimeout(safetyTimer);
       };
     }, [delay]);
 
@@ -75,11 +96,7 @@ window.initCVCommonComponents = function () {
     var hasCustomCV = Boolean(DATA.PROFILE_DATA.cvFileUrl && DATA.PROFILE_DATA.cvFileUrl.trim());
 
     function handleSelectTab(tabId) {
-      setActiveTab(tabId);
-      try {
-        window.history.replaceState(null, "", "#" + tabId);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } catch (err) {}
+      navigateToTab(tabId, setActiveTab);
     }
 
     function toggleTheme() {
@@ -201,9 +218,9 @@ window.initCVCommonComponents = function () {
             {
               className:
                 "pointer-events-none opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-150 absolute left-13 ml-2 px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap shadow-lg " +
-                (isDark
-                  ? "bg-slate-800 text-slate-100 border border-slate-700"
-                  : "bg-slate-900 text-white")
+                  (isDark
+                    ? "bg-slate-800 text-slate-100 border border-slate-700"
+                    : "bg-slate-900 text-white")
             },
             cvButtonLabel
           )

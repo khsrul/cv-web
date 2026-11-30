@@ -1,8 +1,95 @@
 // ============================================================================
-// UTILITAS (SAFE CLIPBOARD & IKON SVG)
+// UTILITAS (PATH ROUTER /experience, SAFE CLIPBOARD, & IKON SVG)
 // ============================================================================
 
 window.CV_UTILS = {
+  getBasePath: function () {
+    try {
+      var pathname = window.location.pathname || "/";
+      var knownSlugs = ["overview", "experience", "skills", "projects", "contact"];
+      var parts = pathname.split("/").filter(Boolean);
+      if (parts.length === 0) return "/";
+      var last = parts[parts.length - 1].toLowerCase();
+      if (knownSlugs.indexOf(last) !== -1) {
+        parts.pop();
+        return parts.length === 0 ? "/" : "/" + parts.join("/") + "/";
+      }
+      if (last === "index.html" || last === "404.html") {
+        parts.pop();
+        return parts.length === 0 ? "/" : "/" + parts.join("/") + "/";
+      }
+      return pathname.charAt(pathname.length - 1) === "/" ? pathname : pathname + "/";
+    } catch (err) {
+      return "/";
+    }
+  },
+
+  tabToPath: function (tabId) {
+    var base = window.CV_UTILS.getBasePath();
+    if (!tabId || tabId === "overview") {
+      return base;
+    }
+    return base + tabId;
+  },
+
+  resolveTabFromUrl: function () {
+    var tabs = (window.CV_DATA && window.CV_DATA.NAV_TABS) || [];
+    var validIds = tabs.map(function (t) { return t.id; });
+
+    try {
+      var redirected = sessionStorage.getItem("cv_redirect_path");
+      if (redirected) {
+        sessionStorage.removeItem("cv_redirect_path");
+        var cleanRedir = redirected.split("?")[0].split("#")[0];
+        var rParts = cleanRedir.split("/").filter(Boolean);
+        var rLast = (rParts[rParts.length - 1] || "").toLowerCase();
+        if (validIds.indexOf(rLast) !== -1) {
+          try {
+            window.history.replaceState(null, "", window.CV_UTILS.tabToPath(rLast));
+          } catch (e1) {}
+          return rLast;
+        }
+      }
+    } catch (err) {}
+
+    try {
+      var pathname = (window.location.pathname || "/").split("?")[0];
+      var parts = pathname.split("/").filter(Boolean);
+      var last = (parts[parts.length - 1] || "").toLowerCase();
+      if (validIds.indexOf(last) !== -1) {
+        return last;
+      }
+    } catch (err2) {}
+
+    try {
+      var hash = (window.location.hash || "").replace("#", "").trim().toLowerCase();
+      if (validIds.indexOf(hash) !== -1) {
+        try {
+          window.history.replaceState(null, "", window.CV_UTILS.tabToPath(hash));
+        } catch (e2) {}
+        return hash;
+      }
+    } catch (err3) {}
+
+    return "overview";
+  },
+
+  navigateToTab: function (tabId, setActiveTab) {
+    var targetId = tabId || "overview";
+    if (typeof setActiveTab === "function") {
+      setActiveTab(targetId);
+    }
+    try {
+      var nextPath = window.CV_UTILS.tabToPath(targetId);
+      if (window.location.pathname !== nextPath && window.location.protocol !== "file:") {
+        window.history.pushState({ tab: targetId }, "", nextPath);
+      }
+    } catch (err) {}
+    try {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err2) {}
+  },
+
   copyToClipboardSafe: function (text, onSuccess) {
     function fallbackCopy() {
       try {

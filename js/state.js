@@ -6,16 +6,6 @@ window.initCVState = function () {
   var Recoil = window.Recoil;
   var DATA = window.CV_DATA;
 
-  function getInitialTabFromHash() {
-    try {
-      var raw = (window.location.hash || "").replace("#", "").trim().toLowerCase();
-      var valid = DATA.NAV_TABS.some(function (t) { return t.id === raw; });
-      return valid ? raw : "overview";
-    } catch (err) {
-      return "overview";
-    }
-  }
-
   function getInitialTheme() {
     try {
       var saved = window.localStorage.getItem("khasrul_cv_theme");
@@ -27,7 +17,7 @@ window.initCVState = function () {
 
   var activeTabState = Recoil.atom({
     key: "activeTabState",
-    default: getInitialTabFromHash()
+    default: window.CV_UTILS.resolveTabFromUrl()
   });
 
   var themeState = Recoil.atom({
