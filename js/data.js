@@ -45,7 +45,7 @@ window.CV_DATA = {
       type: "Full-Time",
       highlights: [
       "Mengembangkan, menyesuaikan, dan memelihara modul kustom SIMRS Khanza untuk mendukung kebutuhan operasional rumah sakit.",
-      "Melakukan pengembangan dan penyesuaian fitur pada aplikasi web Sistem Informasi Manajemen Mutu (SIMUTU) untuk mendukung pengelolaan dan pemantauan mutu pelayanan rumah sakit.",
+      "Melakukan pengembangan dan penyesuaian fitur pada aplikasi web Sistem Informasi Kesehatan Terintegrasi Mutu (SI-SANTIMU) untuk mendukung pengelolaan dan pemantauan mutu pelayanan rumah sakit.",
       "Melaksanakan dukungan teknis dan pemeliharaan infrastruktur IT, meliputi troubleshooting komputer, printer, jaringan, instalasi perangkat lunak, serta penanganan permasalahan perangkat keras dan sistem.",
       "Mendukung kebutuhan desain media informasi dan dokumentasi kegiatan rumah sakit melalui pembuatan poster serta penyuntingan video."
       ]
@@ -76,7 +76,7 @@ window.CV_DATA = {
       name: "PHP & CodeIgniter 3",
       category: "Software Development",
       level: 80,
-      detail: "Pengembangan dan penyesuaian fitur aplikasi web, termasuk Sistem Informasi Manajemen Mutu (SIMUTU) dengan arsitektur HMVC."
+      detail: "Pengembangan dan penyesuaian fitur aplikasi web, termasuk Sistem Informasi Kesehatan Terintegrasi Mutu (SI-SANTIMU) dengan arsitektur HMVC."
     },
     {
       name: "React JS & Recoil",
@@ -162,7 +162,7 @@ window.CV_DATA = {
     },
     {
       id: "simutu",
-      title: "Sistem Informasi Manajemen Mutu (SIMUTU)",
+      title: "Sistem Informasi Kesehatan Terintegrasi Mutu (SI-SANTIMU)",
       category: "Web Development",
       year: "2026 — Sekarang",
       url: "",
