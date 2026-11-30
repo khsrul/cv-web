@@ -150,7 +150,7 @@ window.CV_DATA = {
       url: "",
       repoUrl: "",
       screenshots: [],
-      summary: "Pengembangan dan penyesuaian modul SIMRS Khanza berbasis Java Swing untuk memenuhi kebutuhan operasional rumah sakit.",
+      summary: "Pengembangan dan penyesuaian modul SIMRS Khanza berbasis Java Swing untuk memenuhi kebutuhan operasional RSUD Sambas.",
       tech: [
         "Java",
         "Java Swing",
@@ -163,13 +163,13 @@ window.CV_DATA = {
     },
     {
       id: "simutu",
-      title: "Sistem Informasi Kesehatan Terintegrasi Mutu (SI-SANTIMU)",
+      title: "Sistem Informasi Kesehatan Terintegrasi Mutu (SI-SANTIMU) RSUD Sambas",
       category: "Web Development",
       year: "2026 — Sekarang",
       url: "",
       repoUrl: "",
       screenshots: [],
-      summary: "Pengembangan dan penyesuaian fitur aplikasi web Sistem Informasi Manajemen Mutu rumah sakit menggunakan PHP dan CodeIgniter 3 dengan arsitektur HMVC.",
+      summary: "Pengembangan dan penyesuaian fitur aplikasi web Sistem Informasi Manajemen Mutu  RSUD Sambas menggunakan PHP dan CodeIgniter 3 dengan arsitektur HMVC.",
       tech: [
         "PHP",
         "CodeIgniter 3",
