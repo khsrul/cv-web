@@ -1,5 +1,5 @@
 // ============================================================================
-// HALAMAN TAB: CONTACT (EMAIL, GITHUB, & WHATSAPP)
+// HALAMAN TAB: CONTACT (EMAIL & GITHUB)
 // ============================================================================
 
 window.initCVContactSection = function () {
@@ -28,9 +28,7 @@ window.initCVContactSection = function () {
 
     var emailAddr = PROFILE.email || "me@acul.my.id";
     var githubUrl = PROFILE.github || "https://github.com/khsrul";
-    var githubHandle = PROFILE.githubHandle || "@khsrul";
-    var waDisplay = PROFILE.whatsappDisplay || "08989970449";
-    var waNumber = PROFILE.whatsappNumber || "628989970449";
+    var githubHandle = (PROFILE.githubHandle || "khsrul").replace(/^@+/, "");
 
     function handleCopyEmail() {
       copyToClipboardSafe(emailAddr, function () {
@@ -68,7 +66,7 @@ window.initCVContactSection = function () {
           ),
           e(
             "div",
-            { className: "grid grid-cols-1 sm:grid-cols-3 gap-4" },
+            { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" },
             // Card 1: Email
             e(
               "div",
@@ -125,35 +123,10 @@ window.initCVContactSection = function () {
                 { className: "min-w-0" },
                 e("p", { className: "text-xs font-medium mb-1 " + subTextCls }, "GitHub"),
                 e(
-                  "p",
-                  { className: "text-sm sm:text-base font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" },
-                  githubHandle
-                )
-              ),
-              e(IconSvg, {
-                name: "externalLink",
-                className: "w-4 h-4 shrink-0 transition-colors " + (isDark ? "text-slate-400 group-hover:text-slate-200" : "text-slate-400 group-hover:text-slate-700")
-              })
-            ),
-            // Card 3: WhatsApp
-            e(
-              "a",
-              {
-                href: "https://wa.me/" + waNumber,
-                target: "_blank",
-                rel: "noopener noreferrer",
-                className:
-                  "group p-4 sm:p-5 rounded-2xl border flex items-center justify-between gap-3 transition-colors " +
-                  tileCls
-              },
-              e(
-                "div",
-                { className: "min-w-0" },
-                e("p", { className: "text-xs font-medium mb-1 " + subTextCls }, "WhatsApp"),
-                e(
-                  "p",
-                  { className: "text-sm sm:text-base font-bold truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" },
-                  waDisplay
+                  "div",
+                  { className: "inline-flex items-center gap-2 text-sm sm:text-base font-bold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" },
+                  e(IconSvg, { name: "github", className: "w-4 h-4 shrink-0" }),
+                  e("span", { className: "truncate" }, githubHandle)
                 )
               ),
               e(IconSvg, {
