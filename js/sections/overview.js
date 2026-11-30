@@ -141,8 +141,6 @@ window.initCVOverviewSection = function () {
         "div",
         { className: "grid grid-cols-1 md:grid-cols-3 gap-5" },
         [
-          
-        [
           {
             label: "Hospital IT & SIMRS",
             value: "SIMRS Khanza & Hospital Information Systems",
@@ -158,7 +156,6 @@ window.initCVOverviewSection = function () {
             value: "WPAP Illustration & Poster Design",
             desc: "Mengembangkan karya ilustrasi digital bergaya WPAP, desain poster, dan materi visual untuk kebutuhan personal maupun promosi melalui brand kreatif Setingkat."
           }
-        ]
 
         ].map(function (item, idx) {
           return e(
