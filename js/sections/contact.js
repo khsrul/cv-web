@@ -59,12 +59,12 @@ window.initCVContactSection = function () {
           e(
             "h2",
             { className: "text-2xl sm:text-3xl font-extrabold tracking-tight mb-3" },
-            "Mari Terhubung"
+            "Mari Berkolaborasi"
           ),
           e(
             "p",
             { className: "text-sm sm:text-base leading-relaxed max-w-2xl mb-8 " + subTextCls },
-            "Tertarik berdiskusi seputar pengembangan SIMRS Khanza, integrasi SATUSEHAT, pembuatan aplikasi web/desktop, atau layanan IT & desain Setingkat? Silakan hubungi melalui saluran berikut."
+            "Terbuka untuk diskusi, kolaborasi, dan peluang kerja di bidang pengembangan sistem informasi, aplikasi web, sistem informasi kesehatan, serta solusi teknologi informasi. Jangan ragu untuk menghubungi saya melalui kontak berikut."
           ),
           e(
             "div",
