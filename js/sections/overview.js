@@ -142,20 +142,21 @@ window.initCVOverviewSection = function () {
         { className: "grid grid-cols-1 md:grid-cols-3 gap-5" },
         [
           {
-            label: "Spesialisasi Utama",
-            value: "SIMRS Khanza & SATUSEHAT",
-            desc: "Kustomisasi Java Swing, MariaDB, FHIR R4 API, dan PACS Orthanc DICOM."
+            label: "Keahlian Utama",
+            value: "SIMRS Khanza & Sistem Informasi Rumah Sakit",
+            desc: "Berpengalaman dalam pengembangan, konfigurasi, dan kustomisasi SIMRS Khanza untuk mendukung optimalisasi proses bisnis serta kebutuhan operasional rumah sakit."
           },
           {
-            label: "Pengembangan Web",
-            value: "React JS & Recoil State",
-            desc: "Membangun antarmuka modern yang ringan, interaktif, dan responsif."
+            label: "Web Development",
+            value: "PHP Native, CodeIgniter, React JS & Recoil State",
+            desc: "Mengembangkan aplikasi web yang dinamis, responsif, dan interaktif dengan fokus pada fungsionalitas, efisiensi, serta pengalaman pengguna."
           },
           {
-            label: "Studio & Infrastruktur",
-            value: "Setingkat IT & Design",
-            desc: "Layanan teknis perangkat keras PC serta ilustrasi vektor WPAP & poster."
+            label: "Graphic Design & Digital Art",
+            value: "WPAP Art & Poster Design",
+            desc: "Memiliki kemampuan dalam pembuatan ilustrasi digital, karya seni vektor WPAP, serta desain poster dengan mengutamakan kreativitas dan komunikasi visual."
           }
+
         ].map(function (item, idx) {
           return e(
             ScrollReveal,
