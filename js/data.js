@@ -149,7 +149,20 @@ window.CV_DATA = {
       year: "2023 — Sekarang",
       url: "",
       repoUrl: "",
-      screenshots: [],
+      screenshots: [
+        {
+          src: "./assets/projects/simrs_khanza1.png",
+          caption: "Halaman Utama SIMRS Khanza"
+        },
+        {
+          src: "./assets/projects/simrs_khanza2.png",
+          caption: "Menu Rawat Jalan"
+        },
+        {
+          src: "./assets/projects/simrs_khanza3.png",
+          caption: "Menu Rawat Inap"
+        }
+      ],
       summary: "Pengembangan dan penyesuaian modul SIMRS Khanza berbasis Java Swing untuk memenuhi kebutuhan operasional RSUD Sambas.",
       tech: [
         "Java",
@@ -168,7 +181,20 @@ window.CV_DATA = {
       year: "2026 — Sekarang",
       url: "",
       repoUrl: "",
-      screenshots: [],
+      screenshots: [
+        {
+          src: "./assets/projects/simutu1.png",
+          caption: "Halaman Utama SI-SANTIMU"
+        },
+        {
+          src: "./assets/projects/simutu2.png",
+          caption: "Menu Dashboard"
+        },
+        {
+          src: "./assets/projects/simutu3.png",
+          caption: "Menu Rekap Data"
+        }
+      ],
       summary: "Pengembangan dan penyesuaian fitur aplikasi web Sistem Informasi Manajemen Mutu  RSUD Sambas menggunakan PHP dan CodeIgniter 3 dengan arsitektur HMVC.",
       tech: [
         "PHP",
